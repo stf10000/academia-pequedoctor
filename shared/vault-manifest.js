@@ -1,0 +1,8 @@
+// Archivo autogenerado. No contiene llaves en texto plano; está protegido con PBKDF2-SHA256 + AES-256-GCM.
+window.PEQUEDOCTOR_ENCRYPTED_MASTER_VAULT = {
+  "kdf": "PBKDF2-SHA256",
+  "iterations": 250000,
+  "salt": "owQ9VqnDJyhUcLrzaggtZw==",
+  "iv": "j9kzfDT1d5kGB/Vz",
+  "ciphertext": "Dz8+hg0xheUjVpYIuZgPP78LZOkXl13LfdTf9qYI7yNNKXbegScROmRRI0KFupTFf8nyXIMOnmZ3tt99b4CsilVcWR4rk0wL/grRKcMmtgFavaKv30Uxav/QlrF11p9FnGbo6UkNuhgdAjL3vvSPP5i2y12PXuxZeRyBP3ReqxMUzsiNJ9rueffa3puDe4OC9mjAu0N9/JlPkTwAtJNFZDSCfoFqvAYzE3Pe2brwqbvopUYO9CC60SKVmwFNSYgRkhodprHnNmGcYnEI4PM0NH7F6/5o9jq+TpYXnH11O1/a710dGRFZSkuFI09bnQwcYKbUf/3g+mpYr6E7+VKZcEaK7NbG8kIB98QU9C/IyQ6BgKCU79FX1fjlQMpz7dZQ01YhGktH66Jf43iP7mpEVqScebbiup4fWRn0wxlLHxBSpjdtA9X9HO27D+5Rsr6bU1MP75Y8s2PXUQECj/GHYAC1ELkBHqVdJSzhfp3gwiFOYWaLc0P/ZQSrSKadA62LFBEavtaCOiLedzEOtMzW6ZMZ+jC4hNAt/gK1DQcn1z09XQLzKlpwr8JLezQe5O6fNwmoUfTMO3trIyoCvXVB+GwijphS1wzZdoeV7vJXGey7yGjmjCrA5tYchUAMcjZEFv+7zndlsQUAr9+utntw/NdYltz4BObuWO1h6ctcHXkG35LNCU39FjVQIWtE8O8d/k6JKUeh1j4moqYRPnK5A3VVHYDkMeB3LWjYjs4hwcRwS5rZFHAHf4K7GTKiHk1p8XZshmCHYl+6z2vl2iAi6KS0jus33iL60ammSdNgCkfwFdyEYqCs0+Z/IW0X2xE5lUKTq4jrMzx4neecgj2Njfwss1JefMzibiWmj/hVwGHqAILqvW8fITirtzJuJS4hYamdG2k="
+};

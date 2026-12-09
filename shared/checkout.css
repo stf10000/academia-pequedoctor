@@ -1,0 +1,375 @@
+/* Barra superior de ecosistema Pequedoctor + Modal de Pago Propio */
+.pq-ecosystem-bar {
+  background: #09323D;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 0.82rem;
+  padding: 9px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+.pq-ecosystem-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.pq-ecosystem-links {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.pq-ecosystem-bar a {
+  color: #FFFFFF;
+  text-decoration: none;
+  font-weight: 600;
+  opacity: 0.92;
+  transition: opacity 0.18s;
+}
+.pq-ecosystem-bar a:hover {
+  opacity: 1;
+  text-decoration: underline;
+}
+.pq-ecosystem-pill {
+  background: rgba(200, 125, 85, 0.25);
+  border: 1px solid rgba(200, 125, 85, 0.55);
+  color: #FBF1EB !important;
+  padding: 3px 11px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+}
+
+/* Modal Backdrop */
+.pq-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(9, 50, 61, 0.68);
+  backdrop-filter: blur(5px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  overflow-y: auto;
+}
+.pq-modal-backdrop.is-open {
+  display: flex;
+}
+
+.pq-modal {
+  background: #FFFFFF;
+  width: 100%;
+  max-width: 600px;
+  max-height: 92vh;
+  overflow-y: auto;
+  border-radius: 22px;
+  box-shadow: 0 24px 60px rgba(9, 50, 61, 0.28);
+  border: 1px solid #DFD7CA;
+  font-family: 'Plus Jakarta Sans', 'Segoe UI', -apple-system, sans-serif;
+  color: #1F2A2D;
+  animation: pqModalIn 0.22s ease-out;
+}
+@keyframes pqModalIn {
+  from { opacity: 0; transform: translateY(14px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.pq-modal-head {
+  background: #FAF7F2;
+  padding: 20px 24px 18px;
+  border-bottom: 1px solid #DFD7CA;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+}
+.pq-modal-kicker {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #0F4C5C;
+  margin-bottom: 4px;
+}
+.pq-modal-title {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.35rem;
+  color: #09323D;
+  line-height: 1.2;
+}
+.pq-modal-close {
+  background: #FFFFFF;
+  border: 1px solid #DFD7CA;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  color: #5A6B70;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.pq-modal-close:hover {
+  background: #EFE8DC;
+  color: #09323D;
+}
+
+.pq-modal-body {
+  padding: 22px 24px 26px;
+}
+
+/* Resumen de Orden + Mini Bump */
+.pq-order-summary {
+  background: #EBF2F2;
+  border: 1px solid rgba(15, 76, 92, 0.18);
+  border-radius: 14px;
+  padding: 14px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.pq-order-pack-name {
+  font-weight: 700;
+  color: #09323D;
+  font-size: 0.95rem;
+}
+.pq-order-pack-files {
+  font-size: 0.82rem;
+  color: #5A6B70;
+  margin-top: 2px;
+}
+.pq-order-price {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #09323D;
+  white-space: nowrap;
+}
+.pq-order-price small {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.78rem;
+  color: #5A6B70;
+  font-weight: 600;
+}
+
+.pq-modal-bump-toggle {
+  background: #FBF1EB;
+  border: 1.5px dashed #C87D55;
+  border-radius: 12px;
+  padding: 11px 14px;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  color: #09323D;
+}
+.pq-modal-bump-toggle input {
+  width: 18px;
+  height: 18px;
+  accent-color: #C87D55;
+  flex-shrink: 0;
+}
+
+/* Pestañas de Método de Pago */
+.pq-step-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #5A6B70;
+  margin-bottom: 8px;
+}
+.pq-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.pq-tab-btn {
+  background: #FAF7F2;
+  border: 1.5px solid #DFD7CA;
+  border-radius: 12px;
+  padding: 10px 8px;
+  text-align: center;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.83rem;
+  color: #1F2A2D;
+  transition: all 0.16s ease;
+}
+.pq-tab-btn span {
+  display: block;
+  font-size: 0.71rem;
+  font-weight: 500;
+  color: #5A6B70;
+  margin-top: 2px;
+}
+.pq-tab-btn.active {
+  background: #0F4C5C;
+  border-color: #0F4C5C;
+  color: #FFFFFF;
+  box-shadow: 0 6px 16px rgba(15, 76, 92, 0.2);
+}
+.pq-tab-btn.active span {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.pq-method-box {
+  background: #FAF7F2;
+  border: 1px solid #DFD7CA;
+  border-radius: 14px;
+  padding: 15px 16px;
+  margin-bottom: 18px;
+}
+.pq-method-instr {
+  font-size: 0.84rem;
+  color: #5A6B70;
+  margin-bottom: 12px;
+  line-height: 1.45;
+}
+.pq-field-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.pq-field-row {
+  background: #FFFFFF;
+  border: 1px solid #E6DFD3;
+  border-radius: 10px;
+  padding: 8px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.pq-field-meta small {
+  display: block;
+  font-size: 0.72rem;
+  color: #5A6B70;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-weight: 600;
+}
+.pq-field-meta strong {
+  font-size: 0.9rem;
+  color: #09323D;
+  word-break: break-word;
+}
+.pq-copy-btn {
+  background: #EBF2F2;
+  color: #0F4C5C;
+  border: none;
+  border-radius: 8px;
+  padding: 6px 11px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.pq-copy-btn:hover {
+  background: #0F4C5C;
+  color: #FFFFFF;
+}
+
+/* Formulario de reporte */
+.pq-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.pq-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.pq-form-group.full {
+  grid-column: 1 / -1;
+}
+.pq-form-group label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #09323D;
+}
+.pq-form-group input {
+  padding: 10px 12px;
+  border: 1.5px solid #DFD7CA;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.92rem;
+  color: #1F2A2D;
+}
+.pq-form-group input:focus {
+  outline: none;
+  border-color: #0F4C5C;
+}
+
+.pq-submit-wa {
+  width: 100%;
+  background: #1B8755;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 999px;
+  padding: 14px 20px;
+  font-family: inherit;
+  font-size: 0.96rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 10px 22px rgba(27, 135, 85, 0.25);
+  transition: transform 0.16s, background 0.16s;
+}
+.pq-submit-wa:hover {
+  background: #146C43;
+  transform: translateY(-1px);
+}
+.pq-submit-mail {
+  display: block;
+  width: 100%;
+  text-align: center;
+  background: none;
+  border: none;
+  margin-top: 10px;
+  font-family: inherit;
+  font-size: 0.82rem;
+  color: #0F4C5C;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+}
+.pq-security-foot {
+  margin-top: 12px;
+  text-align: center;
+  font-size: 0.77rem;
+  color: #5A6B70;
+  line-height: 1.45;
+}
+.pq-error-msg {
+  color: #C53030;
+  background: #FFF5F5;
+  border: 1px solid #FEB2B2;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 0.82rem;
+  margin-bottom: 10px;
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .pq-tabs { grid-template-columns: 1fr; }
+  .pq-form-grid { grid-template-columns: 1fr; }
+  .pq-modal-body { padding: 18px 16px 22px; }
+}

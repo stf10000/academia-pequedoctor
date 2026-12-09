@@ -1,0 +1,158 @@
+/**
+ * Catálogo unificado de los 3 programas digitales de Pequedoctor.
+ * Cada archivo referencia su ID cifrado en /vault/<encId>.enc (AES-256-GCM).
+ */
+window.PEQUEDOCTOR_CATALOG = {
+  "lactancia-con-calma": {
+    slug: "lactancia-con-calma",
+    title: "Pack Lactancia con Calma",
+    shortTitle: "Lactancia con Calma",
+    subtitle: "Baches, Vuelta a la Rutina y Destete Respetuoso sin Culpa",
+    kicker: "Lactancia Materna · 0 a 24+ meses",
+    heroImage: "assets/images/hero-lactancia.jpg",
+    basePrice: 12,
+    bumpPrice: 5,
+    baseSummary: "Guía Principal + Bono 1 (Vuelta a la Rutina) + Bono 2 (Puente a la Mesa)",
+    bumpTitle: "Bitácora de Transición y Cierre de Etapa (21 Días)",
+    files: [
+      {
+        id: "lac-01",
+        tier: "base",
+        badge: "Guía Principal",
+        title: "Lactancia con Calma: Baches, Vuelta a la Rutina y Destete Respetuoso",
+        desc: "Plan de 3 a 4 días para baches, 5 señales objetivas, banco de leche y destete gradual sin culpa.",
+        filename: "01-Guia-Principal-Lactancia-con-Calma-Pequedoctor.pdf",
+        thumb: "assets/images/hero-lactancia.jpg"
+      },
+      {
+        id: "lac-02",
+        tier: "base",
+        badge: "Bono 1 Incluido",
+        title: "Guía de Vuelta a la Rutina y Organización de Tomas",
+        desc: "Checklist nocturno imprimible, cálculo de extracciones, tabla de conservación y guión de biberón pausado.",
+        filename: "02-Bono-1-Vuelta-a-la-Rutina-Pequedoctor.pdf",
+        thumb: "assets/images/vuelta-rutina.jpg"
+      },
+      {
+        id: "lac-03",
+        tier: "base",
+        badge: "Bono 2 Incluido",
+        title: "Puente a la Mesa sin Ultraprocesados",
+        desc: "Los 4 'no' de Pequedoctor, lectura de etiquetas en 30 segundos e ideas de comida real por etapa.",
+        filename: "03-Bono-2-Puente-a-la-Mesa-sin-Ultraprocesados-Pequedoctor.pdf",
+        thumb: "assets/images/puente-mesa.jpg"
+      },
+      {
+        id: "lac-04",
+        tier: "bump",
+        badge: "Bono Especial (+21 Días)",
+        title: "Bitácora de Transición y Cierre de Etapa (21 Días)",
+        desc: "Cuaderno imprimible de 5 minutos diarios para registrar tomas, sueño, emociones y cierre de etapa.",
+        filename: "04-Bitacora-21-Dias-Lactancia-con-Calma-Pequedoctor.pdf",
+        thumb: "assets/images/bitacora-calma.jpg"
+      }
+    ]
+  },
+
+  "loncheras-reales": {
+    slug: "loncheras-reales",
+    title: "Pack Loncheras y Comidas Reales",
+    shortTitle: "Loncheras Reales",
+    subtitle: "Sistema de 4 Bloques en 15 Minutos o Menos (2 a 6 años)",
+    kicker: "Nutrición Práctica · 2 a 6 años",
+    heroImage: "assets/images/loncheras-hero.jpg",
+    basePrice: 12,
+    bumpPrice: 5,
+    baseSummary: "Guía Principal (30 combos) + Bono 1 (Lista Limpia) + Bono 2 (Rescate 5 Min)",
+    bumpTitle: "Recetario Exprés de 25 Snacks y Meriendas Caseras",
+    files: [
+      {
+        id: "lon-01",
+        tier: "base",
+        badge: "Guía Principal",
+        title: "Loncheras y Comidas Reales en 15 Minutos (2 a 6 años)",
+        desc: "Método de 4 bloques, 30 combinaciones reales, cortes seguros y porciones adaptadas para 2–3 y 4–6 años.",
+        filename: "01-Guia-Principal-Loncheras-y-Comidas-Reales-Pequedoctor.pdf",
+        thumb: "assets/images/loncheras-hero.jpg"
+      },
+      {
+        id: "lon-02",
+        tier: "base",
+        badge: "Bono 1 Incluido",
+        title: "Lista de Compras Limpia para el Supermercado",
+        desc: "Regla de los 10 segundos para etiquetas, nombres ocultos del azúcar y lista semanal por bloques.",
+        filename: "02-Bono-1-Lista-de-Compras-Limpia-Pequedoctor.pdf",
+        thumb: "assets/images/loncheras-bono1-compras.jpg"
+      },
+      {
+        id: "lon-03",
+        tier: "base",
+        badge: "Bono 2 Incluido",
+        title: "Plan de Rescate de 5 Minutos (Sin Cocción)",
+        desc: "10 combinaciones reales sin fuego para las mañanas sin tiempo y básicos infaltables en nevera.",
+        filename: "03-Bono-2-Plan-de-Rescate-5-Minutos-Pequedoctor.pdf",
+        thumb: "assets/images/loncheras-bono2-rescate.jpg"
+      },
+      {
+        id: "lon-04",
+        tier: "bump",
+        badge: "Recetario Especial (+25 Snacks)",
+        title: "Recetario Exprés de 25 Snacks y Meriendas Caseras",
+        desc: "25 recetas sin azúcar refinada ni colorantes (horno, airfryer, sartén y frías) + plan de domingo en 30 min.",
+        filename: "04-Recetario-Expres-25-Snacks-Caseros-Pequedoctor.pdf",
+        thumb: "assets/images/loncheras-airfryer.jpg"
+      }
+    ]
+  },
+
+  "rutinas-tea": {
+    slug: "rutinas-tea",
+    title: "Pack Rutinas con Calma y Sentido (TEA)",
+    shortTitle: "Rutinas TEA",
+    subtitle: "Estructura Diaria, Regulación Sensorial y Comida Real sin Rigidez",
+    kicker: "Neurodesarrollo y TEA · Hogar y Escuela",
+    heroImage: "assets/images/tea-hero-rutinas.jpg",
+    basePrice: 12,
+    bumpPrice: 5,
+    baseSummary: "Guía Principal + Bono 1 (Anticipación y Transiciones) + Bono 2 (Sensorial y Comida Real)",
+    bumpTitle: "Kit de Rutinas Visuales y Apoyos Diarios Imprimibles",
+    files: [
+      {
+        id: "tea-01",
+        tier: "base",
+        badge: "Guía Principal",
+        title: "Rutinas con Calma y Sentido en Niños con TEA",
+        desc: "Marco de 4 bloques del día, anticipación en 5 pasos, vaso sensorial, zona de calma y acuerdos escolares.",
+        filename: "01-Guia-Principal-Rutinas-con-Calma-y-Sentido-Pequedoctor.pdf",
+        thumb: "assets/images/tea-hero-rutinas.jpg"
+      },
+      {
+        id: "tea-02",
+        tier: "base",
+        badge: "Bono 1 Incluido",
+        title: "Guía de Anticipación y Transiciones sin Sobresaltos",
+        desc: "Protocolos prácticos para apagar pantallas, hora del baño, salir de casa e imprevistos sin crisis.",
+        filename: "02-Bono-1-Anticipacion-y-Transiciones-Pequedoctor.pdf",
+        thumb: "assets/images/tea-bono1-transiciones.jpg"
+      },
+      {
+        id: "tea-03",
+        tier: "base",
+        badge: "Bono 2 Incluido",
+        title: "Ajustes Sensoriales y Comida Real en el Día a Día",
+        desc: " Tabla de ajustes por detonante, señales tempranas de saturación y opciones alimentarias según textura.",
+        filename: "03-Bono-2-Ajustes-Sensoriales-y-Comida-Real-Pequedoctor.pdf",
+        thumb: "assets/images/tea-bono2-sensorial.jpg"
+      },
+      {
+        id: "tea-04",
+        tier: "bump",
+        badge: "Kit Visual Imprimible",
+        title: "Kit de Rutinas Visuales y Apoyos Diarios",
+        desc: "4 secuencias visuales (mañana, escuela, tarde, noche), tarjetas Primero–Después y tablero Plan del Día.",
+        filename: "04-Kit-Rutinas-Visuales-y-Apoyos-Diarios-Pequedoctor.pdf",
+        thumb: "assets/images/tea-kit-visuales.jpg"
+      }
+    ]
+  }
+};

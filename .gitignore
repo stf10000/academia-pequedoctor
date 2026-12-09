@@ -1,0 +1,4 @@
+*.pdf
+*PRIVADO*
+.env
+node_modules/

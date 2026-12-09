@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Despacho de Paquetes — Dr. Stefano Pozzobon</title>
+  <link rel="stylesheet" href="../lactancia-con-calma/styles.css" />
+  <style>
+    body { padding-bottom: 60px; }
+    .admin-card {
+      max-width: 680px;
+      margin: 34px auto;
+      background: var(--white);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 32px 28px;
+      box-shadow: var(--shadow-soft);
+    }
+    .admin-title {
+      font-family: var(--font-serif);
+      color: var(--teal-deep);
+      font-size: 1.65rem;
+      margin-bottom: 6px;
+    }
+    .field { margin-bottom: 16px; }
+    .field label {
+      display: block;
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--teal-deep);
+      margin-bottom: 6px;
+    }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1.5px solid var(--line);
+      border-radius: 11px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      color: var(--ink);
+      background: #fff;
+    }
+    .field textarea { resize: vertical; min-height: 76px; font-size: 0.85rem; }
+    .tier-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .tier-option {
+      border: 2px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 14px;
+      cursor: pointer;
+      background: var(--cream);
+      text-align: left;
+      font-family: inherit;
+    }
+    .tier-option.active {
+      border-color: var(--teal);
+      background: var(--teal-soft);
+    }
+    .tier-option strong { display: block; color: var(--teal-deep); font-size: 0.95rem; }
+    .tier-option span { font-size: 0.8rem; color: var(--muted); }
+    .result-box {
+      margin-top: 22px;
+      background: #F4F9F9;
+      border: 1.5px solid var(--teal);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .btn-wa {
+      background: #1B8755;
+      color: #fff;
+    }
+    .btn-wa:hover { background: #146C43; }
+    @media (max-width: 580px) {
+      .tier-grid, .action-grid { grid-template-columns: 1fr; }
+      .admin-card { margin: 16px; padding: 22px 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <div class="brand">
+        <img src="../shared/logo-pequedoctor.png" alt="Logo Pequedoctor" />
+        <div>
+          <span class="brand-name">Panel de Despacho · Pequedoctor</span>
+          <span class="brand-handle">Generador Cifrado de Paquetes en 1 Toque</span>
+        </div>
+      </div>
+      <button type="button" id="btn-logout" class="btn btn-outline btn-sm" style="display:none;">Bloquear panel</button>
+    </div>
+  </header>
+
+  <!-- PANTALLA 1: DESBLOQUEO CON CLAVE MAESTRA -->
+  <div class="admin-card" id="lock-screen">
+    <span class="kicker">Acceso Exclusivo Dr. Stefano</span>
+    <h1 class="admin-title">Desbloquear Consola de Entrega</h1>
+    <p style="color: var(--muted); font-size: 0.92rem; margin-bottom: 20px;">
+      Ingresa tu Clave Maestra para descifrar localmente las llaves de los 12 PDFs y generar enlaces de entrega en 1 toque.
+    </p>
+    <div class="field">
+      <label for="master-pass">Clave Maestra</label>
+      <input type="password" id="master-pass" placeholder="Ingresa tu clave privada..." autocomplete="current-password" />
+    </div>
+    <label style="display:flex; align-items:center; gap:8px; font-size:0.85rem; color:var(--muted); margin-bottom:18px; cursor:pointer;">
+      <input type="checkbox" id="remember-device" checked style="width:17px; height:17px; accent-color:var(--teal);" />
+      Recordar sesión desbloqueada en este dispositivo
+    </label>
+    <div id="unlock-error" style="display:none; color:#C53030; background:#FFF5F5; padding:10px 12px; border-radius:8px; font-size:0.85rem; margin-bottom:12px;">
+      Clave incorrecta. Verifica el archivo local <code>llaves-despacho-PRIVADO.json</code>.
+    </div>
+    <button type="button" class="btn btn-primary" id="btn-unlock" style="width:100%;">🔓 Desbloquear Panel</button>
+  </div>
+
+  <!-- PANTALLA 2: GENERADOR EN 1 TOQUE -->
+  <div class="admin-card" id="dispatch-screen" style="display:none;">
+    <span class="kicker">Entrega Rápida de Paquetes</span>
+    <h1 class="admin-title">Enviar Guías al Comprador</h1>
+    <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 18px;">
+      Pega el mensaje de WhatsApp del cliente para llenar todo solo, o selecciona manualmente el programa y paquete.
+    </p>
+
+    <div class="field">
+      <label for="paste-order">⚡ Auto-llenado inteligente (opcional: pega el mensaje de pedido del cliente)</label>
+      <textarea id="paste-order" placeholder="Pega aquí el mensaje 'PEDIDO ACADEMIA PEQUEDOCTOR...' que te envió el cliente para detectar programa, paquete, nombre y correo automáticamente."></textarea>
+    </div>
+
+    <div class="field">
+      <label for="sel-product">1. Programa comprado</label>
+      <select id="sel-product">
+        <option value="lactancia-con-calma">Pack Lactancia con Calma</option>
+        <option value="loncheras-reales">Pack Loncheras y Comidas Reales</option>
+        <option value="rutinas-tea">Pack Rutinas con Calma y Sentido (TEA)</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>2. Nivel del paquete pagado</label>
+      <div class="tier-grid">
+        <button type="button" class="tier-option active" data-tier="BASE">
+          <strong>Pack Base ($12 USD)</strong>
+          <span>Desbloquea 3 PDFs (Guía + 2 Bonos)</span>
+        </button>
+        <button type="button" class="tier-option" data-tier="FULL">
+          <strong>Pack Completo ($17 USD)</strong>
+          <span>Desbloquea los 4 PDFs (+ Bono Bump)</span>
+        </button>
+      </div>
+    </div>
+
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+      <div class="field">
+        <label for="client-name">Nombre del cliente (opcional)</label>
+        <input type="text" id="client-name" placeholder="Ej. María" />
+      </div>
+      <div class="field">
+        <label for="client-phone">WhatsApp cliente (opcional)</label>
+        <input type="text" id="client-phone" placeholder="Ej. 584141234567" />
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="client-email">Correo del cliente (opcional, para enviar por email)</label>
+      <input type="email" id="client-email" placeholder="cliente@correo.com" />
+    </div>
+
+    <div class="result-box">
+      <div style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: var(--teal); margin-bottom: 6px;">
+        ✓ Enlace de Bóveda Listo (<span id="unlocked-count">3 PDFs</span>)
+      </div>
+      <input type="text" id="generated-link" readonly style="width:100%; padding:9px 11px; border:1px solid var(--line); border-radius:8px; font-size:0.8rem; color:var(--muted); background:#fff;" />
+
+      <div class="action-grid">
+        <button type="button" class="btn btn-wa btn-sm" id="btn-send-wa">📲 Enviar por WhatsApp</button>
+        <button type="button" class="btn btn-primary btn-sm" id="btn-copy-msg">📋 Copiar Mensaje + Link</button>
+        <button type="button" class="btn btn-terracotta btn-sm" id="btn-send-email">✉️ Abrir Correo Listo</button>
+        <a href="#" target="_blank" rel="noopener" class="btn btn-outline btn-sm" id="btn-preview-vault">👁️ Probar Bóveda</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="../shared/catalog-data.js"></script>
+  <script src="../shared/vault-manifest.js"></script>
+  <script>
+    (function () {
+      const STORAGE_KEY = "pq_unlocked_master_keys_v1";
+      const catalog = window.PEQUEDOCTOR_CATALOG || {};
+      const encMaster = window.PEQUEDOCTOR_ENCRYPTED_MASTER_VAULT;
+
+      const lockScreen = document.getElementById("lock-screen");
+      const dispatchScreen = document.getElementById("dispatch-screen");
+      const logoutBtn = document.getElementById("btn-logout");
+      const unlockError = document.getElementById("unlock-error");
+
+      let masterKeys = null;
+      let selectedTier = "BASE";
+
+      function b64ToBytes(b64) {
+        const bin = atob(b64);
+        const out = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+        return out;
+      }
+
+      function bytesToB64Url(bytes) {
+        let bin = "";
+        for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+        return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+      }
+
+      async function unlockWithPassword(password) {
+        if (!encMaster) throw new Error("Falta vault-manifest.js");
+        const enc = new TextEncoder();
+        const baseKey = await crypto.subtle.importKey(
+          "raw",
+          enc.encode(password),
+          "PBKDF2",
+          false,
+          ["deriveKey"]
+        );
+        const aesKey = await crypto.subtle.deriveKey(
+          {
+            name: "PBKDF2",
+            salt: b64ToBytes(encMaster.salt),
+            iterations: encMaster.iterations || 250000,
+            hash: "SHA-256"
+          },
+          baseKey,
+          { name: "AES-GCM", length: 256 },
+          false,
+          ["decrypt"]
+        );
+        const plain = await crypto.subtle.decrypt(
+          { name: "AES-GCM", iv: b64ToBytes(encMaster.iv) },
+          aesKey,
+          b64ToBytes(encMaster.ciphertext)
+        );
+        return JSON.parse(new TextDecoder().decode(plain));
+      }
+
+      function showDispatch(keys) {
+        masterKeys = keys;
+        lockScreen.style.display = "none";
+        dispatchScreen.style.display = "block";
+        logoutBtn.style.display = "inline-flex";
+        refreshGeneratedLink();
+      }
+
+      // Intentar restaurar sesión local si estaba guardada
+      try {
+        const cached = localStorage.getItem(STORAGE_KEY);
+        if (cached) {
+          const parsed = JSON.parse(cached);
+          if (parsed && parsed["lac-01"]) showDispatch(parsed);
+        }
+      } catch (_) {}
+
+      document.getElementById("btn-unlock").addEventListener("click", async () => {
+        const pass = document.getElementById("master-pass").value.trim();
+        unlockError.style.display = "none";
+        try {
+          const keys = await unlockWithPassword(pass);
+          if (document.getElementById("remember-device").checked) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(keys));
+          }
+          showDispatch(keys);
+        } catch (_) {
+          unlockError.style.display = "block";
+        }
+      });
+
+      document.getElementById("master-pass").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") document.getElementById("btn-unlock").click();
+      });
+
+      logoutBtn.addEventListener("click", () => {
+        localStorage.removeItem(STORAGE_KEY);
+        masterKeys = null;
+        dispatchScreen.style.display = "none";
+        logoutBtn.style.display = "none";
+        lockScreen.style.display = "block";
+        document.getElementById("master-pass").value = "";
+      });
+
+      const selProduct = document.getElementById("sel-product");
+      const clientName = document.getElementById("client-name");
+      const clientPhone = document.getElementById("client-phone");
+      const clientEmail = document.getElementById("client-email");
+      const generatedLinkEl = document.getElementById("generated-link");
+      const previewVaultBtn = document.getElementById("btn-preview-vault");
+      const unlockedCountEl = document.getElementById("unlocked-count");
+      const tierBtns = document.querySelectorAll(".tier-option");
+
+      function setTier(tier) {
+        selectedTier = tier;
+        tierBtns.forEach((b) => b.classList.toggle("active", b.getAttribute("data-tier") === tier));
+        refreshGeneratedLink();
+      }
+
+      tierBtns.forEach((btn) => {
+        btn.addEventListener("click", () => setTier(btn.getAttribute("data-tier")));
+      });
+
+      [selProduct, clientName, clientPhone, clientEmail].forEach((el) => {
+        el.addEventListener("input", refreshGeneratedLink);
+        el.addEventListener("change", refreshGeneratedLink);
+      });
+
+      // Auto-detector al pegar mensaje de WhatsApp
+      document.getElementById("paste-order").addEventListener("input", (e) => {
+        const txt = e.target.value || "";
+        if (!txt.trim()) return;
+
+        if (/loncheras-reales|Loncheras/i.test(txt)) selProduct.value = "loncheras-reales";
+        else if (/rutinas-tea|Rutinas con Calma/i.test(txt)) selProduct.value = "rutinas-tea";
+        else if (/lactancia-con-calma|Lactancia/i.test(txt)) selProduct.value = "lactancia-con-calma";
+
+        if (/\[FULL\]|4 PDFs|\$17/i.test(txt)) setTier("FULL");
+        else if (/\[BASE\]|3 PDFs|\$12/i.test(txt)) setTier("BASE");
+
+        const nameMatch = txt.match(/Nombre:\*?\s*(.+)/i);
+        if (nameMatch) clientName.value = nameMatch[1].trim().split(" ")[0];
+
+        const mailMatch = txt.match(/Correo:\*?\s*([^\s]+)/i);
+        if (mailMatch) clientEmail.value = mailMatch[1].trim();
+
+        refreshGeneratedLink();
+      });
+
+      function buildDeliveryData() {
+        if (!masterKeys) return null;
+        const slug = selProduct.value;
+        const product = catalog[slug];
+        if (!product) return null;
+
+        const allowedFiles = product.files.filter((f) => selectedTier === "FULL" || f.tier === "base");
+        const k = {};
+        allowedFiles.forEach((f) => {
+          k[f.id] = masterKeys[f.id];
+        });
+
+        const cleanName = clientName.value.trim();
+        const payload = { p: slug, k };
+        if (cleanName) payload.n = cleanName;
+
+        const token = bytesToB64Url(new TextEncoder().encode(JSON.stringify(payload)));
+        const vaultBaseUrl = new URL("../descarga/", window.location.href).href;
+        const fullUrl = `${vaultBaseUrl}#${token}`;
+
+        const greeting = cleanName ? `¡Hola ${cleanName}!` : "¡Hola!";
+        const tierDesc =
+          selectedTier === "FULL"
+            ? `tu *${product.title} Completo (4 guías PDF)*`
+            : `tu *${product.title} (3 guías PDF)*`;
+
+        const message = [
+          `${greeting} Muchas gracias por tu compra y confianza 🩺✨`,
+          "",
+          `Pago confirmado. Aquí tienes el acceso privado a ${tierDesc}:`,
+          fullUrl,
+          "",
+          "Desde ese enlace puedes descargar cada guía PDF directamente en tu celular o bajar todo el paquete junto en un archivo .ZIP. ¡Te recomiendo guardar el enlace en tus favoritos!"
+        ].join("\n");
+
+        return { product, allowedFiles, fullUrl, message, cleanName };
+      }
+
+      function refreshGeneratedLink() {
+        const data = buildDeliveryData();
+        if (!data) return;
+        generatedLinkEl.value = data.fullUrl;
+        previewVaultBtn.href = data.fullUrl;
+        unlockedCountEl.textContent = `${data.allowedFiles.length} PDFs desbloqueados`;
+      }
+
+      document.getElementById("btn-copy-msg").addEventListener("click", async (e) => {
+        const data = buildDeliveryData();
+        if (!data) return;
+        const btn = e.currentTarget;
+        await navigator.clipboard.writeText(data.message);
+        const orig = btn.textContent;
+        btn.textContent = "✓ Mensaje Copiado";
+        setTimeout(() => (btn.textContent = orig), 1800);
+      });
+
+      document.getElementById("btn-send-wa").addEventListener("click", () => {
+        const data = buildDeliveryData();
+        if (!data) return;
+        const phone = clientPhone.value.replace(/[^\d]/g, "");
+        const url = phone
+          ? `https://wa.me/${phone}?text=${encodeURIComponent(data.message)}`
+          : `https://wa.me/?text=${encodeURIComponent(data.message)}`;
+        window.open(url, "_blank", "noopener");
+      });
+
+      document.getElementById("btn-send-email").addEventListener("click", () => {
+        const data = buildDeliveryData();
+        if (!data) return;
+        const email = clientEmail.value.trim();
+        const subject = `Tu acceso a ${data.product.title} — Pequedoctor`;
+        const plainMsg = data.message.replace(/\*/g, "");
+        window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(plainMsg)}`;
+      });
+    })();
+  </script>
+</body>
+</html>
