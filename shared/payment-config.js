@@ -2,9 +2,7 @@
  * ============================================================================
  * CONFIGURACIÓN DE PAGOS Y CONTACTO — PEQUEDOCTOR
  * ============================================================================
- * Edita únicamente los valores entre comillas de este archivo cuando quieras
- * actualizar tu banco de Pago Móvil, tu Binance ID o tu usuario de Wally.
- * Los cambios se reflejarán automáticamente en las 3 landings.
+ * Métodos activos: Banesco, Banco de Venezuela y Binance Pay.
  */
 window.PEQUEDOCTOR_PAYMENT_CONFIG = {
   doctorName: "Dr. Stefano Pozzobon",
@@ -17,41 +15,55 @@ window.PEQUEDOCTOR_PAYMENT_CONFIG = {
   supportEmail: "contacto@pequedoctor.com",
 
   methods: {
-    pagoMovil: {
+    banesco: {
       enabled: true,
-      label: "Pago Móvil / Transferencia",
-      badge: "Bolívares (Tasa BCV del día)",
-      instructions: "Realiza el pago en Bolívares calculando el monto en USD a la tasa oficial del BCV del día y anota los últimos dígitos de referencia.",
+      shortName: "Banesco",
+      label: "Banesco (Pago Móvil / Transferencia)",
+      sublabel: "Pago Móvil · Ahorro",
+      badge: "Bolívares · Tasa BCV",
+      isBolivares: true,
+      logoKey: "banesco",
+      instructions: "Realiza tu Pago Móvil o transferencia en Bolívares calculando el monto en USD a la tasa oficial del BCV del día y anota los últimos dígitos de referencia.",
       fields: [
-        { label: "Banco", value: "ACTUALIZAR_BANCO (Ej. Banesco / Mercantil / Provincial)", copyable: true },
+        { label: "Banco", value: "0134 — Banesco Banco Universal", copyValue: "0134", copyable: false },
         { label: "Teléfono Pago Móvil", value: "0424-7482393", copyValue: "04247482393", copyable: true },
-        { label: "Cédula / RIF", value: "V-17663788", copyValue: "17663788", copyable: true },
-        { label: "Titular", value: "Stefano Pozzobon", copyable: false },
-        { label: "Cuenta (si transfieres)", value: "Consultar o usar Pago Móvil directo", copyable: false }
+        { label: "Cédula / RIF", value: "V-17.663.788", copyValue: "17663788", copyable: true },
+        { label: "Cuenta de Ahorro", value: "0134-0030-05-0302125015", copyValue: "01340030050302125015", copyable: true },
+        { label: "Titular", value: "Stefano Pozzobon", copyable: false }
+      ]
+    },
+
+    venezuela: {
+      enabled: true,
+      shortName: "Banco de Venezuela",
+      label: "Banco de Venezuela (Pago Móvil / Transferencia)",
+      sublabel: "Pago Móvil · Corriente",
+      badge: "Bolívares · Tasa BCV",
+      isBolivares: true,
+      logoKey: "venezuela",
+      instructions: "Realiza tu Pago Móvil o transferencia al Banco de Venezuela calculando el monto en USD a la tasa oficial del BCV del día y anota los últimos dígitos de referencia.",
+      fields: [
+        { label: "Banco", value: "0102 — Banco de Venezuela (BDV)", copyValue: "0102", copyable: false },
+        { label: "Teléfono Pago Móvil", value: "0424-7482393", copyValue: "04247482393", copyable: true },
+        { label: "Cédula / RIF", value: "V-17.663.788", copyValue: "17663788", copyable: true },
+        { label: "Cuenta Corriente", value: "0102-0441-11-0000339535", copyValue: "01020441110000339535", copyable: true },
+        { label: "Titular", value: "Stefano Pozzobon", copyable: false }
       ]
     },
 
     binancePay: {
       enabled: true,
+      shortName: "Binance Pay",
       label: "Binance Pay",
-      badge: "USDT · Sin comisión",
-      instructions: "Abre tu app de Binance → Pay → Enviar → pega el Binance ID o correo y envía el monto exacto en USDT.",
+      sublabel: "USDT · Sin comisión",
+      badge: "USDT · Instantáneo",
+      isBolivares: false,
+      logoKey: "binance",
+      instructions: "Abre tu app de Binance → Pay → Enviar → busca por correo o usuario de Binance Pay y envía el monto exacto en USDT.",
       fields: [
-        { label: "Binance ID (Pay ID)", value: "ACTUALIZAR_BINANCE_ID", copyable: true },
-        { label: "Nombre en Binance", value: "Stefano Pozzobon (Pequedoctor)", copyable: false },
+        { label: "Correo Binance Pay", value: "stefano10000@gmail.com", copyValue: "stefano10000@gmail.com", copyable: true },
+        { label: "Usuario (Nickname)", value: "stf10000", copyValue: "stf10000", copyable: true },
         { label: "Moneda aceptada", value: "USDT (Monto exacto en USD)", copyable: false }
-      ]
-    },
-
-    wally: {
-      enabled: true,
-      label: "Wally",
-      badge: "USD · Billetera Wally",
-      instructions: "Abre tu app Wally Tech → Transferir a otro usuario Wally e ingresa los datos siguientes con el monto exacto en USD.",
-      fields: [
-        { label: "Usuario / Teléfono Wally", value: "+58 424-7482393 (Confirmar usuario Wally)", copyValue: "+584247482393", copyable: true },
-        { label: "Correo asociado", value: "contacto@pequedoctor.com", copyable: true },
-        { label: "Titular", value: "Stefano Pozzobon", copyable: false }
       ]
     }
   }

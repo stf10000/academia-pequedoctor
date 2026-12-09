@@ -41,6 +41,40 @@
   font-size: 0.76rem;
 }
 
+/* Tira de logos de métodos de pago en landings y catálogo */
+.pq-pay-logos-strip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+.pq-pay-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #FFFFFF;
+  border: 1px solid #DFD7CA;
+  border-radius: 999px;
+  padding: 5px 13px 5px 6px;
+  font-size: 0.79rem;
+  font-weight: 700;
+  color: #09323D;
+  box-shadow: 0 2px 8px rgba(9, 50, 61, 0.05);
+}
+.pq-pay-chip svg {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  display: block;
+}
+.pq-pay-chip small {
+  font-weight: 500;
+  color: #5A6B70;
+  font-size: 0.72rem;
+}
+
 /* Modal Backdrop */
 .pq-modal-backdrop {
   position: fixed;
@@ -61,7 +95,7 @@
 .pq-modal {
   background: #FFFFFF;
   width: 100%;
-  max-width: 600px;
+  max-width: 615px;
   max-height: 92vh;
   overflow-y: auto;
   border-radius: 22px;
@@ -178,7 +212,7 @@
   flex-shrink: 0;
 }
 
-/* Pestañas de Método de Pago */
+/* Pestañas de Método de Pago con Logos */
 .pq-step-label {
   font-size: 0.8rem;
   font-weight: 700;
@@ -196,31 +230,49 @@
 .pq-tab-btn {
   background: #FAF7F2;
   border: 1.5px solid #DFD7CA;
-  border-radius: 12px;
+  border-radius: 13px;
   padding: 10px 8px;
   text-align: center;
   cursor: pointer;
   font-family: inherit;
   font-weight: 700;
-  font-size: 0.83rem;
+  font-size: 0.82rem;
   color: #1F2A2D;
   transition: all 0.16s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
 }
-.pq-tab-btn span {
+.pq-tab-logo {
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 2px;
+}
+.pq-tab-logo svg {
+  width: 34px;
+  height: 34px;
   display: block;
-  font-size: 0.71rem;
+}
+.pq-tab-btn span.pq-tab-sub {
+  display: block;
+  font-size: 0.7rem;
   font-weight: 500;
   color: #5A6B70;
-  margin-top: 2px;
+  line-height: 1.2;
 }
 .pq-tab-btn.active {
   background: #0F4C5C;
   border-color: #0F4C5C;
   color: #FFFFFF;
-  box-shadow: 0 6px 16px rgba(15, 76, 92, 0.2);
+  box-shadow: 0 6px 16px rgba(15, 76, 92, 0.22);
 }
-.pq-tab-btn.active span {
-  color: rgba(255, 255, 255, 0.82);
+.pq-tab-btn.active span.pq-tab-sub {
+  color: rgba(255, 255, 255, 0.84);
 }
 
 .pq-method-box {
@@ -230,8 +282,44 @@
   padding: 15px 16px;
   margin-bottom: 18px;
 }
+.pq-method-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 11px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid #E6DFD3;
+}
+.pq-method-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.pq-method-brand svg {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  display: block;
+}
+.pq-method-brand-title {
+  font-weight: 700;
+  font-size: 0.93rem;
+  color: #09323D;
+  line-height: 1.2;
+}
+.pq-method-badge {
+  background: #EBF2F2;
+  color: #0F4C5C;
+  border: 1px solid rgba(15, 76, 92, 0.16);
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
 .pq-method-instr {
-  font-size: 0.84rem;
+  font-size: 0.83rem;
   color: #5A6B70;
   margin-bottom: 12px;
   line-height: 1.45;
@@ -253,7 +341,7 @@
 }
 .pq-field-meta small {
   display: block;
-  font-size: 0.72rem;
+  font-size: 0.71rem;
   color: #5A6B70;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -370,6 +458,15 @@
 
 @media (max-width: 600px) {
   .pq-tabs { grid-template-columns: 1fr; }
+  .pq-tab-btn {
+    flex-direction: row;
+    justify-content: flex-start;
+    text-align: left;
+    padding: 9px 12px;
+    gap: 10px;
+  }
+  .pq-tab-logo { margin-bottom: 0; }
   .pq-form-grid { grid-template-columns: 1fr; }
   .pq-modal-body { padding: 18px 16px 22px; }
+  .pq-method-header { flex-wrap: wrap; }
 }
