@@ -1,43 +1,42 @@
 /**
  * Pasarela de Pago Propia Pequedoctor (Banesco, Banco de Venezuela, Binance Pay)
- * Incluye emblemas vectoriales SVG nítidos y se integra automáticamente en las landings y catálogo.
+ * Usa los logotipos vectoriales corporativos oficiales en shared/logos/*.svg.
  */
 (function () {
-  const BRAND_LOGOS = {
-    banesco: `<svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <rect x="0.75" y="0.75" width="34.5" height="34.5" rx="9.25" fill="#FFFFFF" stroke="#D5E4DF" stroke-width="1.5"/>
-      <circle cx="23.8" cy="10.2" r="3.4" fill="#E31837"/>
-      <path d="M6.5 23.5C10.4 17.6 16.5 14.8 25.4 15.6C20.2 17.1 15.5 20.1 12.1 24.8L6.5 23.5Z" fill="#007953"/>
-      <path d="M9.8 27.6C14.3 22.7 20.4 19.9 29.5 19.8C24.7 22.1 20.4 25.1 17.2 28.8L9.8 27.6Z" fill="#009B67"/>
-    </svg>`,
+  const scriptEl = document.currentScript;
+  const sharedBaseUrl = scriptEl && scriptEl.src
+    ? new URL("./", scriptEl.src).href
+    : "../shared/";
 
-    venezuela: `<svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <rect x="0.75" y="0.75" width="34.5" height="34.5" rx="9.25" fill="#FFFFFF" stroke="#D9E0EC" stroke-width="1.5"/>
-      <path d="M7.5 11.5L18.5 7.2L15.2 18.8L7.5 11.5Z" fill="#E30613"/>
-      <path d="M18.5 7.2L28.5 13.4L15.2 18.8L18.5 7.2Z" fill="#003DA5"/>
-      <path d="M15.2 18.8L28.5 13.4L21.4 21.6L15.2 18.8Z" fill="#BA0C2F"/>
-      <text x="18" y="30.2" text-anchor="middle" fill="#003DA5" font-family="Plus Jakarta Sans, Segoe UI, Arial, sans-serif" font-weight="800" font-size="8.6" letter-spacing="0.4">BDV</text>
-    </svg>`,
-
-    binance: `<svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <rect width="36" height="36" rx="10" fill="#181A20"/>
-      <path d="M18 7.6L24.1 13.7L21.4 16.4L18 13L14.6 16.4L11.9 13.7L18 7.6Z" fill="#F0B90B"/>
-      <path d="M18 28.4L11.9 22.3L14.6 19.6L18 23L21.4 19.6L24.1 22.3L18 28.4Z" fill="#F0B90B"/>
-      <path d="M7.6 18L10.3 15.3L13 18L10.3 20.7L7.6 18Z" fill="#F0B90B"/>
-      <path d="M28.4 18L25.7 20.7L23 18L25.7 15.3L28.4 18Z" fill="#F0B90B"/>
-      <path d="M18 15.2L20.8 18L18 20.8L15.2 18L18 15.2Z" fill="#F0B90B"/>
-    </svg>`
+  const OFFICIAL_LOGO_META = {
+    banesco: { file: "logos/banesco.svg", alt: "Banesco", darkPlate: false },
+    venezuela: { file: "logos/bdv.svg", alt: "Banco de Venezuela", darkPlate: false },
+    binance: { file: "logos/binance.svg", alt: "Binance Pay", darkPlate: true }
   };
 
-  window.PEQUEDOCTOR_BRAND_LOGOS = BRAND_LOGOS;
+  function getLogoInfo(key) {
+    const meta = OFFICIAL_LOGO_META[key] || OFFICIAL_LOGO_META.banesco;
+    return {
+      src: new URL(meta.file, sharedBaseUrl).href,
+      alt: meta.alt,
+      darkPlate: !!meta.darkPlate
+    };
+  }
 
   function buildPayLogosStripHtml(methodsObj) {
     const entries = Object.entries(methodsObj || {}).filter(([, m]) => m && m.enabled !== false);
     if (!entries.length) return "";
     const chips = entries
       .map(([key, m]) => {
-        const svg = BRAND_LOGOS[m.logoKey || key] || "";
-        return `<span class="pq-pay-chip">${svg}<span>${m.shortName || m.label} <small>· ${m.sublabel || ""}</small></span></span>`;
+        const logo = getLogoInfo(m.logoKey || key);
+        return `
+          <span class="pq-pay-chip">
+            <span class="pq-pay-chip-logo${logo.darkPlate ? " is-dark" : ""}">
+              <img src="${logo.src}" alt="${logo.alt}" />
+            </span>
+            <span>${m.sublabel || ""}</span>
+          </span>
+        `;
       })
       .join("");
     return `<div class="pq-pay-logos-strip" aria-label="Métodos de pago disponibles">${chips}</div>`;
@@ -51,7 +50,7 @@
     const enabledEntries = Object.entries(methodsObj).filter(([, m]) => m && m.enabled !== false);
     const product = slug ? catalog[slug] : null;
 
-    // Si existe un contenedor explícito de logos (p. ej. en el catálogo general), renderizarlo
+    // Renderizar tira de logos en contenedores marcados (ej. catálogo general)
     document.querySelectorAll("[data-pq-pay-strip]").forEach((el) => {
       el.innerHTML = buildPayLogosStripHtml(methodsObj);
     });
@@ -74,7 +73,7 @@
     const totalPriceEl = document.getElementById("total-price");
     const checkoutBtn = document.getElementById("checkout-btn");
 
-    // Insertar tira visual de logos debajo del botón principal de compra en cada landing
+    // Insertar tira visual de logotipos oficiales debajo del botón de compra en cada landing
     if (checkoutBtn && checkoutBtn.parentElement && !checkoutBtn.parentElement.querySelector(".pq-pay-logos-strip")) {
       checkoutBtn.insertAdjacentHTML("afterend", buildPayLogosStripHtml(methodsObj));
     }
@@ -99,18 +98,17 @@
       syncLandingOffer();
     }
 
-    // 2. Construir pestañas dinámicamente con sus logos SVG
+    // 2. Construir pestañas dinámicamente con los logotipos oficiales
     let activeMethodKey = enabledEntries[0][0];
     const tabsHtml = enabledEntries
       .map(([key, m], idx) => {
-        const svg = BRAND_LOGOS[m.logoKey || key] || "";
+        const logo = getLogoInfo(m.logoKey || key);
         return `
           <button type="button" class="pq-tab-btn${idx === 0 ? " active" : ""}" data-method="${key}">
-            <span class="pq-tab-logo">${svg}</span>
-            <span>
-              ${m.shortName || m.label}
-              <span class="pq-tab-sub">${m.sublabel || ""}</span>
+            <span class="pq-tab-logo-plate${logo.darkPlate ? " is-dark" : ""}">
+              <img src="${logo.src}" alt="${logo.alt}" />
             </span>
+            <span class="pq-tab-sub">${m.sublabel || ""}</span>
           </button>
         `;
       })
@@ -218,7 +216,7 @@
       if (!m) return;
       const withBump = modalBump.checked;
       const total = getTotal(withBump);
-      const svg = BRAND_LOGOS[m.logoKey || activeMethodKey] || "";
+      const logo = getLogoInfo(m.logoKey || activeMethodKey);
 
       const fieldsHtml = (m.fields || [])
         .map((f) => {
@@ -244,8 +242,10 @@
       methodDetails.innerHTML = `
         <div class="pq-method-header">
           <div class="pq-method-brand">
-            ${svg}
-            <div class="pq-method-brand-title">${m.label}</div>
+            <span class="pq-method-logo-plate${logo.darkPlate ? " is-dark" : ""}">
+              <img src="${logo.src}" alt="${logo.alt}" />
+            </span>
+            <div class="pq-method-brand-title">${m.sublabel || m.label}</div>
           </div>
           ${m.badge ? `<span class="pq-method-badge">${m.badge}</span>` : ""}
         </div>

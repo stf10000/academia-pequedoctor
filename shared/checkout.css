@@ -41,7 +41,7 @@
   font-size: 0.76rem;
 }
 
-/* Tira de logos de métodos de pago en landings y catálogo */
+/* Tira de logos oficiales de métodos de pago en landings y catálogo */
 .pq-pay-logos-strip {
   display: flex;
   align-items: center;
@@ -53,26 +53,34 @@
 .pq-pay-chip {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 9px;
   background: #FFFFFF;
   border: 1px solid #DFD7CA;
   border-radius: 999px;
-  padding: 5px 13px 5px 6px;
-  font-size: 0.79rem;
-  font-weight: 700;
-  color: #09323D;
+  padding: 6px 14px 6px 10px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #5A6B70;
   box-shadow: 0 2px 8px rgba(9, 50, 61, 0.05);
 }
-.pq-pay-chip svg {
-  width: 24px;
+.pq-pay-chip-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   height: 24px;
-  flex-shrink: 0;
-  display: block;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #FFFFFF;
 }
-.pq-pay-chip small {
-  font-weight: 500;
-  color: #5A6B70;
-  font-size: 0.72rem;
+.pq-pay-chip-logo.is-dark {
+  background: #181A20;
+}
+.pq-pay-chip-logo img {
+  height: 17px;
+  width: auto;
+  max-width: 112px;
+  object-fit: contain;
+  display: block;
 }
 
 /* Modal Backdrop */
@@ -95,7 +103,7 @@
 .pq-modal {
   background: #FFFFFF;
   width: 100%;
-  max-width: 615px;
+  max-width: 620px;
   max-height: 92vh;
   overflow-y: auto;
   border-radius: 22px;
@@ -212,7 +220,7 @@
   flex-shrink: 0;
 }
 
-/* Pestañas de Método de Pago con Logos */
+/* Pestañas de Método de Pago con Logotipos Oficiales */
 .pq-step-label {
   font-size: 0.8rem;
   font-weight: 700;
@@ -236,32 +244,42 @@
   cursor: pointer;
   font-family: inherit;
   font-weight: 700;
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   color: #1F2A2D;
   transition: all 0.16s ease;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 4px;
+  gap: 6px;
 }
-.pq-tab-logo {
-  width: 34px;
-  height: 34px;
-  display: inline-flex;
+.pq-tab-logo-plate {
+  width: 100%;
+  height: 36px;
+  background: #FFFFFF;
+  border: 1px solid #E6DFD3;
+  border-radius: 9px;
+  padding: 5px 10px;
+  display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 2px;
 }
-.pq-tab-logo svg {
-  width: 34px;
-  height: 34px;
+.pq-tab-logo-plate.is-dark {
+  background: #181A20;
+  border-color: #2B3139;
+}
+.pq-tab-logo-plate img {
+  max-height: 22px;
+  max-width: 132px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
   display: block;
 }
 .pq-tab-btn span.pq-tab-sub {
   display: block;
-  font-size: 0.7rem;
-  font-weight: 500;
+  font-size: 0.72rem;
+  font-weight: 600;
   color: #5A6B70;
   line-height: 1.2;
 }
@@ -271,8 +289,11 @@
   color: #FFFFFF;
   box-shadow: 0 6px 16px rgba(15, 76, 92, 0.22);
 }
+.pq-tab-btn.active .pq-tab-logo-plate {
+  border-color: transparent;
+}
 .pq-tab-btn.active span.pq-tab-sub {
-  color: rgba(255, 255, 255, 0.84);
+  color: #FFFFFF;
 }
 
 .pq-method-box {
@@ -296,17 +317,34 @@
   align-items: center;
   gap: 10px;
 }
-.pq-method-brand svg {
-  width: 34px;
+.pq-method-logo-plate {
   height: 34px;
+  background: #FFFFFF;
+  border: 1px solid #E6DFD3;
+  border-radius: 8px;
+  padding: 5px 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
+}
+.pq-method-logo-plate.is-dark {
+  background: #181A20;
+  border-color: #2B3139;
+}
+.pq-method-logo-plate img {
+  max-height: 21px;
+  max-width: 130px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
   display: block;
 }
 .pq-method-brand-title {
   font-weight: 700;
-  font-size: 0.93rem;
+  font-size: 0.88rem;
   color: #09323D;
-  line-height: 1.2;
+  line-height: 1.25;
 }
 .pq-method-badge {
   background: #EBF2F2;
@@ -460,12 +498,11 @@
   .pq-tabs { grid-template-columns: 1fr; }
   .pq-tab-btn {
     flex-direction: row;
-    justify-content: flex-start;
-    text-align: left;
+    justify-content: space-between;
     padding: 9px 12px;
     gap: 10px;
   }
-  .pq-tab-logo { margin-bottom: 0; }
+  .pq-tab-logo-plate { width: 148px; flex-shrink: 0; }
   .pq-form-grid { grid-template-columns: 1fr; }
   .pq-modal-body { padding: 18px 16px 22px; }
   .pq-method-header { flex-wrap: wrap; }
