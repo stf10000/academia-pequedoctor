@@ -150,7 +150,7 @@
             <div class="pq-method-box" id="pq-method-details"></div>
 
             <div class="pq-step-label">Paso 2 · Reporta tu pago para enviarte tu Bóveda de Descarga</div>
-            <div class="pq-error-msg" id="pq-form-error">Por favor completa tu nombre, correo electrónico y número de referencia.</div>
+            <div class="pq-error-msg" id="pq-form-error">Por favor completa tu nombre, correo, titular de quien transfirió y número de referencia.</div>
 
             <div class="pq-form-grid">
               <div class="pq-form-group">
@@ -161,9 +161,13 @@
                 <label for="pq-buyer-email">Tu correo electrónico *</label>
                 <input type="email" id="pq-buyer-email" placeholder="tucorreo@ejemplo.com" autocomplete="email" required />
               </div>
-              <div class="pq-form-group full">
-                <label for="pq-buyer-ref">Número de referencia / comprobante (últimos 4–6 dígitos) *</label>
-                <input type="text" id="pq-buyer-ref" placeholder="Ej. Ref 849201 (o tu usuario de Binance Pay)" required />
+              <div class="pq-form-group">
+                <label for="pq-payer-name">Nombre de quien transfirió *</label>
+                <input type="text" id="pq-payer-name" placeholder="Titular de la cuenta que pagó" required />
+              </div>
+              <div class="pq-form-group">
+                <label for="pq-buyer-ref">N.º de referencia (4–6 dígitos) *</label>
+                <input type="text" id="pq-buyer-ref" placeholder="Ej. 849201 o usuario Binance" required />
               </div>
             </div>
 
@@ -315,11 +319,24 @@
       if (e.key === "Escape" && modal.classList.contains("is-open")) closeModal();
     });
 
+    const buyerNameInput = document.getElementById("pq-buyer-name");
+    const payerNameInput = document.getElementById("pq-payer-name");
+    let payerEditedManually = false;
+    payerNameInput.addEventListener("input", () => {
+      payerEditedManually = payerNameInput.value.trim().length > 0 && payerNameInput.value !== buyerNameInput.value;
+    });
+    buyerNameInput.addEventListener("input", () => {
+      if (!payerEditedManually) {
+        payerNameInput.value = buyerNameInput.value;
+      }
+    });
+
     function buildOrderMessage() {
-      const name = document.getElementById("pq-buyer-name").value.trim();
+      const name = buyerNameInput.value.trim();
       const email = document.getElementById("pq-buyer-email").value.trim();
+      const payer = payerNameInput.value.trim();
       const ref = document.getElementById("pq-buyer-ref").value.trim();
-      if (!name || !email || !ref || !email.includes("@")) {
+      if (!name || !email || !payer || !ref || !email.includes("@")) {
         errorEl.style.display = "block";
         return null;
       }
@@ -337,6 +354,7 @@
         `• *Programa:* ${product.title} [${product.slug}]`,
         `• *Paquete:* ${tierLabel} [${tierCode}] — $${total} USD`,
         `• *Método:* ${methodLabel}`,
+        `• *Titular que pagó:* ${payer}`,
         `• *Referencia:* ${ref}`,
         `• *Nombre:* ${name}`,
         `• *Correo:* ${email}`,
@@ -344,7 +362,7 @@
         "Hola Dr. Stefano, acabo de realizar el pago de mi paquete de guías. Quedo atento/a a mi enlace de descarga."
       ].join("\n");
 
-      return { name, email, ref, total, tierLabel, text };
+      return { name, email, payer, ref, total, tierLabel, text };
     }
 
     document.getElementById("pq-send-wa").addEventListener("click", () => {
