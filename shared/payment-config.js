@@ -26,10 +26,10 @@ window.PEQUEDOCTOR_PAYMENT_CONFIG = {
       instructions: "Realiza tu Pago Móvil o transferencia en Bolívares calculando el monto en USD a la tasa oficial del BCV del día y anota los últimos dígitos de referencia.",
       fields: [
         { label: "Banco", value: "0134 — Banesco Banco Universal", copyValue: "0134", copyable: false },
-        { label: "Teléfono Pago Móvil", value: "0424-7482393", copyValue: "04247482393", copyable: true },
+        { label: "Nombre del Titular", value: "Stefano Pozzobon", copyValue: "Stefano Pozzobon", copyable: true },
         { label: "Cédula / RIF", value: "V-17.663.788", copyValue: "17663788", copyable: true },
-        { label: "Cuenta de Ahorro", value: "0134-0030-05-0302125015", copyValue: "01340030050302125015", copyable: true },
-        { label: "Titular", value: "Stefano Pozzobon", copyable: false }
+        { label: "Teléfono Pago Móvil", value: "0424-7482393", copyValue: "04247482393", copyable: true },
+        { label: "Cuenta de Ahorro (Transferencia)", value: "0134-0030-05-0302125015", copyValue: "01340030050302125015", copyable: true }
       ]
     },
 
@@ -44,10 +44,10 @@ window.PEQUEDOCTOR_PAYMENT_CONFIG = {
       instructions: "Realiza tu Pago Móvil o transferencia al Banco de Venezuela calculando el monto en USD a la tasa oficial del BCV del día y anota los últimos dígitos de referencia.",
       fields: [
         { label: "Banco", value: "0102 — Banco de Venezuela (BDV)", copyValue: "0102", copyable: false },
-        { label: "Teléfono Pago Móvil", value: "0424-7482393", copyValue: "04247482393", copyable: true },
+        { label: "Nombre del Titular", value: "Stefano Pozzobon", copyValue: "Stefano Pozzobon", copyable: true },
         { label: "Cédula / RIF", value: "V-17.663.788", copyValue: "17663788", copyable: true },
-        { label: "Cuenta Corriente", value: "0102-0441-11-0000339535", copyValue: "01020441110000339535", copyable: true },
-        { label: "Titular", value: "Stefano Pozzobon", copyable: false }
+        { label: "Teléfono Pago Móvil", value: "0424-7482393", copyValue: "04247482393", copyable: true },
+        { label: "Cuenta Corriente (Transferencia)", value: "0102-0441-11-0000339535", copyValue: "01020441110000339535", copyable: true }
       ]
     },
 
