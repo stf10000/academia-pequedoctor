@@ -138,6 +138,7 @@
     <div class="field">
       <label for="sel-product">1. Programa comprado</label>
       <select id="sel-product">
+        <option value="bundle-completo">⭐ Bundle Completo (Los 5 Packs · $35 / $50 USD)</option>
         <option value="lactancia-con-calma">Pack Lactancia con Calma</option>
         <option value="loncheras-reales">Pack Loncheras y Comidas Reales</option>
         <option value="rutinas-tea">Pack Rutinas con Calma y Sentido (TEA)</option>
@@ -323,14 +324,15 @@
         const txt = e.target.value || "";
         if (!txt.trim()) return;
 
-        if (/pictogramas-tea|Pictogramas/i.test(txt)) selProduct.value = "pictogramas-tea";
+        if (/bundle-completo|Bundle Completo|Paquete Completo/i.test(txt)) selProduct.value = "bundle-completo";
+        else if (/pictogramas-tea|Pictogramas/i.test(txt)) selProduct.value = "pictogramas-tea";
         else if (/inflamacion-conducta|Inflamación|Conducta/i.test(txt)) selProduct.value = "inflamacion-conducta";
         else if (/loncheras-reales|Loncheras/i.test(txt)) selProduct.value = "loncheras-reales";
         else if (/rutinas-tea|Rutinas con Calma/i.test(txt)) selProduct.value = "rutinas-tea";
         else if (/lactancia-con-calma|Lactancia/i.test(txt)) selProduct.value = "lactancia-con-calma";
 
-        if (/\[FULL\]|4 PDFs|\$17/i.test(txt)) setTier("FULL");
-        else if (/\[BASE\]|3 PDFs|\$12/i.test(txt)) setTier("BASE");
+        if (/\[FULL\]|4 PDFs|20 PDFs|\$17|\$50/i.test(txt)) setTier("FULL");
+        else if (/\[BASE\]|3 PDFs|15 PDFs|\$12|\$35/i.test(txt)) setTier("BASE");
 
         const nameMatch = txt.match(/Nombre:\*?\s*(.+)/i);
         if (nameMatch) clientName.value = nameMatch[1].trim().split(" ")[0];
@@ -346,6 +348,17 @@
         const slug = selProduct.value;
         const product = catalog[slug];
         if (!product) return null;
+
+        const baseCount = product.files.filter((f) => f.tier === "base").length;
+        const fullCount = product.files.length;
+        const baseBtn = document.querySelector('.tier-option[data-tier="BASE"]');
+        const fullBtn = document.querySelector('.tier-option[data-tier="FULL"]');
+        if (baseBtn && fullBtn) {
+          baseBtn.querySelector("strong").textContent = `Pack Base ($${product.basePrice} USD)`;
+          baseBtn.querySelector("span").textContent = `Desbloquea ${baseCount} PDFs`;
+          fullBtn.querySelector("strong").textContent = `Pack Completo ($${product.basePrice + product.bumpPrice} USD)`;
+          fullBtn.querySelector("span").textContent = `Desbloquea los ${fullCount} PDFs (+ Extras)`;
+        }
 
         const allowedFiles = product.files.filter((f) => selectedTier === "FULL" || f.tier === "base");
         const k = {};

@@ -336,7 +336,7 @@
             (f) => `
             <article class="vault-card">
               <div class="vault-thumb">
-                <img src="../${product.slug}/${f.thumb}" alt="${f.title}" />
+                <img src="../${f.thumbSlug || product.slug}/${f.thumb}" alt="${f.title}" />
               </div>
               <div class="vault-body">
                 <span class="product-pill ${f.tier === "bump" ? "bonus" : ""}">${f.badge}</span>

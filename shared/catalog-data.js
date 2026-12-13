@@ -258,3 +258,34 @@ window.PEQUEDOCTOR_CATALOG = {
     ]
   }
 };
+
+// Construir dinámicamente el Bundle Completo con los 5 packs (15 PDFs base / 20 PDFs con los 5 extras)
+(function () {
+  const cat = window.PEQUEDOCTOR_CATALOG;
+  const slugs = ["lactancia-con-calma", "loncheras-reales", "rutinas-tea", "inflamacion-conducta", "pictogramas-tea"];
+  const bundleFiles = [];
+  slugs.forEach((slug) => {
+    const p = cat[slug];
+    if (!p) return;
+    p.files.forEach((f) => {
+      bundleFiles.push(Object.assign({}, f, {
+        thumbSlug: p.slug,
+        badge: p.shortTitle + " · " + f.badge
+      }));
+    });
+  });
+
+  cat["bundle-completo"] = {
+    slug: "bundle-completo",
+    title: "Bundle Completo Academia Pequedoctor (5 Packs)",
+    shortTitle: "Bundle Completo (5 Packs)",
+    subtitle: "Los 5 Packs Digitales del Dr. Stefano Pozzobon juntos con $25 USD de ahorro",
+    kicker: "Oferta Especial · Biblioteca Completa",
+    heroImage: "../pictogramas-tea/assets/images/pic-hero.jpg",
+    basePrice: 35,
+    bumpPrice: 15,
+    baseSummary: "Los 5 Packs completos (15 PDFs: 5 Guías Principales + 10 Bonos)",
+    bumpTitle: "Los 5 Materiales Imprimibles y Extras juntos (+5 PDFs = 20 PDFs totales)",
+    files: bundleFiles
+  };
+})();
