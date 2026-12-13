@@ -205,5 +205,56 @@ window.PEQUEDOCTOR_CATALOG = {
         thumb: "assets/images/ic-diario.jpg"
       }
     ]
+  },
+
+  "pictogramas-tea": {
+    slug: "pictogramas-tea",
+    title: "Pack Pictogramas con Sentido (TEA)",
+    shortTitle: "Pictogramas TEA",
+    subtitle: "Guía Clínica + 72 Pictogramas Ilustrados Recortables (4 Categorías)",
+    kicker: "Neurodesarrollo y TEA · Comunicación Visual",
+    heroImage: "assets/images/pic-hero.jpg",
+    basePrice: 12,
+    bumpPrice: 5,
+    baseSummary: "Guía Principal + Bono 1 (36 Pictogramas Rutinas/Comunicación) + Bono 2 (36 Pictogramas Emociones/Salidas)",
+    bumpTitle: "Tableros Imprimibles Primero–Después, Mi Día y Termómetro de Calma",
+    files: [
+      {
+        id: "pic-01",
+        tier: "base",
+        badge: "Guía Principal",
+        title: "Pictogramas con Sentido (TEA): Guía Clínica para Padres",
+        desc: "Los 4 niveles visuales, código de color clínico, plan de 4 pasos, errores comunes y guía de plastificado.",
+        filename: "01-Guia-Principal-Pictogramas-con-Sentido-TEA-Pequedoctor.pdf",
+        thumb: "assets/images/pic-hero.jpg"
+      },
+      {
+        id: "pic-02",
+        tier: "base",
+        badge: "Bono 1 Incluido",
+        title: "36 Pictogramas Ilustrados: Rutinas y Comunicación Básica",
+        desc: "4 láminas A4 recortables: 18 rutinas diarias (verde) y 18 tarjetas de comunicación/necesidades (terracota).",
+        filename: "02-Bono-1-Tarjetas-Rutinas-y-Comunicacion-TEA-Pequedoctor.pdf",
+        thumb: "assets/images/pic-bono1-rutinas.jpg"
+      },
+      {
+        id: "pic-03",
+        tier: "base",
+        badge: "Bono 2 Incluido",
+        title: "36 Pictogramas Ilustrados: Emociones, Sensorial y Salidas",
+        desc: "4 láminas A4 recortables: 18 emociones y regulación (azul) y 18 salidas, escuela y citas médicas (violeta).",
+        filename: "03-Bono-2-Tarjetas-Emociones-Sensorial-y-Salidas-TEA-Pequedoctor.pdf",
+        thumb: "assets/images/pic-bono2-emociones.jpg"
+      },
+      {
+        id: "pic-04",
+        tier: "bump",
+        badge: "Tableros Imprimibles A4",
+        title: "Tableros Primero–Después, Mi Rutina y Termómetro de Calma",
+        desc: "Plantillas tamaño A4 con espacios exactos de velcro listas para plastificar y usar junto a los 72 pictogramas.",
+        filename: "04-Tableros-Imprimibles-Primero-Despues-y-Mi-Dia-TEA-Pequedoctor.pdf",
+        thumb: "assets/images/pic-tableros.jpg"
+      }
+    ]
   }
 };

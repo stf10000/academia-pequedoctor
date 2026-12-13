@@ -142,6 +142,7 @@
         <option value="loncheras-reales">Pack Loncheras y Comidas Reales</option>
         <option value="rutinas-tea">Pack Rutinas con Calma y Sentido (TEA)</option>
         <option value="inflamacion-conducta">Pack ¿Inflamación o Conducta?</option>
+        <option value="pictogramas-tea">Pack Pictogramas con Sentido (TEA)</option>
       </select>
     </div>
 
@@ -194,7 +195,7 @@
   <script src="../shared/vault-manifest.js"></script>
   <script>
     (function () {
-      const STORAGE_KEY = "pq_unlocked_master_keys_v2";
+      const STORAGE_KEY = "pq_unlocked_master_keys_v3";
       const catalog = window.PEQUEDOCTOR_CATALOG || {};
       const encMaster = window.PEQUEDOCTOR_ENCRYPTED_MASTER_VAULT;
 
@@ -322,7 +323,8 @@
         const txt = e.target.value || "";
         if (!txt.trim()) return;
 
-        if (/inflamacion-conducta|Inflamación|Conducta/i.test(txt)) selProduct.value = "inflamacion-conducta";
+        if (/pictogramas-tea|Pictogramas/i.test(txt)) selProduct.value = "pictogramas-tea";
+        else if (/inflamacion-conducta|Inflamación|Conducta/i.test(txt)) selProduct.value = "inflamacion-conducta";
         else if (/loncheras-reales|Loncheras/i.test(txt)) selProduct.value = "loncheras-reales";
         else if (/rutinas-tea|Rutinas con Calma/i.test(txt)) selProduct.value = "rutinas-tea";
         else if (/lactancia-con-calma|Lactancia/i.test(txt)) selProduct.value = "lactancia-con-calma";
