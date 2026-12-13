@@ -154,5 +154,56 @@ window.PEQUEDOCTOR_CATALOG = {
         thumb: "assets/images/tea-kit-visuales.jpg"
       }
     ]
+  },
+
+  "inflamacion-conducta": {
+    slug: "inflamacion-conducta",
+    title: "Pack ¿Inflamación o Conducta?",
+    shortTitle: "¿Inflamación o Conducta?",
+    subtitle: "Eje Intestino–Cerebro, Descanso y Regulación Emocional (Plan 4 Semanas)",
+    kicker: "Pediatría Funcional · Cuerpo y Conducta",
+    heroImage: "assets/images/ic-hero.jpg",
+    basePrice: 12,
+    bumpPrice: 5,
+    baseSummary: "Guía Principal (Plan 4 Semanas) + Bono 1 (Auditoría Ultraprocesados) + Bono 2 (Desayunos Reguladores)",
+    bumpTitle: "Diario y Tracker Sueño–Intestino–Conducta (4 Semanas)",
+    files: [
+      {
+        id: "ic-01",
+        tier: "base",
+        badge: "Guía Principal",
+        title: "¿Inflamación o Conducta? Entiende lo que el cuerpo de tu hijo intenta decirte",
+        desc: "Eje intestino–cerebro–conducta, mapa cuerpo–conducta, checklist de 7 días, plan de 4 semanas y señales de alerta.",
+        filename: "01-Guia-Principal-Inflamacion-o-Conducta-Pequedoctor.pdf",
+        thumb: "assets/images/ic-hero.jpg"
+      },
+      {
+        id: "ic-02",
+        tier: "base",
+        badge: "Bono 1 Incluido",
+        title: "Auditoría de Ultraprocesados y Plan de Despensa",
+        desc: "Regla de los 5 ingredientes, lectura de etiquetas en 30 segundos y reemplazos reales en 3 semanas.",
+        filename: "02-Bono-1-Auditoria-de-Ultraprocesados-Pequedoctor.pdf",
+        thumb: "assets/images/ic-despensa.jpg"
+      },
+      {
+        id: "ic-03",
+        tier: "base",
+        badge: "Bono 2 Incluido",
+        title: "Guía de Desayunos Reguladores",
+        desc: "Fórmula Proteína + Grasa Saludable + Fibra con 12 desayunos rápidos, lista de compras y planificador.",
+        filename: "03-Bono-2-Desayunos-Reguladores-Pequedoctor.pdf",
+        thumb: "assets/images/ic-desayuno.jpg"
+      },
+      {
+        id: "ic-04",
+        tier: "bump",
+        badge: "Tracker Imprimible (4 Semanas)",
+        title: "Diario y Tracker Sueño–Intestino–Conducta",
+        desc: "Plantilla imprimible con escala de Bristol visual, registro de sueño y semáforo de irritabilidad para consulta.",
+        filename: "04-Diario-y-Tracker-Sueno-Intestino-Conducta-Pequedoctor.pdf",
+        thumb: "assets/images/ic-diario.jpg"
+      }
+    ]
   }
 };
