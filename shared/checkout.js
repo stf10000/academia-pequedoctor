@@ -78,8 +78,14 @@
       checkoutBtn.insertAdjacentHTML("afterend", buildPayLogosStripHtml(methodsObj));
     }
 
+    function getProduct() {
+      const currentSlug = document.body.getAttribute("data-product-slug") || slug;
+      return catalog[currentSlug] || product;
+    }
+
     function getTotal(withBump) {
-      return withBump ? product.basePrice + product.bumpPrice : product.basePrice;
+      const p = getProduct();
+      return withBump ? p.basePrice + p.bumpPrice : p.basePrice;
     }
 
     function syncLandingOffer() {
@@ -201,12 +207,13 @@
       modalBump.checked = withBump;
       const total = getTotal(withBump);
       summaryPrice.innerHTML = `$${total} <small>USD</small>`;
+      const p = getProduct();
       if (withBump) {
         summaryTier.textContent = "Pack Completo + Bono Especial (4 Guías en PDF)";
-        summaryDesc.textContent = `${product.baseSummary} + ${product.bumpTitle}`;
+        summaryDesc.textContent = `${p.baseSummary} + ${p.bumpTitle}`;
       } else {
         summaryTier.textContent = "Pack Base (3 Guías en PDF)";
-        summaryDesc.textContent = product.baseSummary;
+        summaryDesc.textContent = p.baseSummary;
       }
       renderMethodDetails();
     }
@@ -349,9 +356,10 @@
       const methodObj = methodsObj[activeMethodKey];
       const methodLabel = methodObj ? methodObj.label : activeMethodKey;
 
+      const p = getProduct();
       const text = [
         "🩺 *PEDIDO ACADEMIA PEQUEDOCTOR*",
-        `• *Programa:* ${product.title} [${product.slug}]`,
+        `• *Programa:* ${p.title} [${p.slug}]`,
         `• *Paquete:* ${tierLabel} [${tierCode}] — $${total} USD`,
         `• *Método:* ${methodLabel}`,
         `• *Titular que pagó:* ${payer}`,
@@ -377,7 +385,8 @@
       const order = buildOrderMessage();
       if (!order) return;
       const mail = payCfg.supportEmail || "contacto@pequedoctor.com";
-      const subject = `Pago ${product.shortTitle} (${order.tierLabel}) - ${order.name}`;
+      const p = getProduct();
+      const subject = `Pago ${p.shortTitle} (${order.tierLabel}) - ${order.name}`;
       window.location.href = `mailto:${mail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(order.text.replace(/\*/g, ""))}`;
     });
   });

@@ -275,6 +275,83 @@ window.PEQUEDOCTOR_CATALOG = {
     });
   });
 
+  const basePic = cat["pictogramas-tea"];
+  if (basePic) {
+    cat["pictogramas-tea-dinosaurios"] = {
+      slug: "pictogramas-tea-dinosaurios",
+      title: "Pack Pictogramas con Sentido — Edición Dinosaurios (TEA)",
+      shortTitle: "Pictogramas TEA (Dinosaurios)",
+      subtitle: "Guía clínica + 72 Pictogramas ilustrados de Dinosaurios + Tableros opcionales",
+      kicker: "Edición Temática · Dinosaurios",
+      heroImage: "../pictogramas-tea/assets/images/pic-hero.jpg",
+      basePrice: 12,
+      bumpPrice: 5,
+      baseSummary: "Guía Principal + 72 Pictogramas Edición Dinosaurios (2 PDFs)",
+      bumpTitle: "Tableros Imprimibles Primero–Después y Mi Día (A4)",
+      files: [
+        Object.assign({}, basePic.files[0], { thumbSlug: "pictogramas-tea" }),
+        {
+          id: "pic-dino-02",
+          tier: "base",
+          badge: "Bono 1 · Dinosaurios",
+          title: "36 Pictogramas Ilustrados: Rutinas y Comunicación (Dinosaurios)",
+          desc: "4 láminas A4 recortables edición Dinosaurios: 18 rutinas diarias (verde) y 18 comunicación (terracota).",
+          filename: "02-Dinosaurios-Bono-1-Tarjetas-Rutinas-y-Comunicacion-TEA-Pequedoctor.pdf",
+          thumbSlug: "pictogramas-tea",
+          thumb: "assets/pictos-dinosaurios/rut-01.jpg"
+        },
+        {
+          id: "pic-dino-03",
+          tier: "base",
+          badge: "Bono 2 · Dinosaurios",
+          title: "36 Pictogramas Ilustrados: Emociones y Salidas (Dinosaurios)",
+          desc: "4 láminas A4 recortables edición Dinosaurios: 18 emociones y regulación (azul) y 18 salidas y citas (violeta).",
+          filename: "03-Dinosaurios-Bono-2-Tarjetas-Emociones-Sensorial-y-Salidas-TEA-Pequedoctor.pdf",
+          thumbSlug: "pictogramas-tea",
+          thumb: "assets/pictos-dinosaurios/emo-01.jpg"
+        },
+        Object.assign({}, basePic.files[3], { thumbSlug: "pictogramas-tea" })
+      ]
+    };
+
+    cat["pictogramas-tea-princesas"] = {
+      slug: "pictogramas-tea-princesas",
+      title: "Pack Pictogramas con Sentido — Edición Princesas (TEA)",
+      shortTitle: "Pictogramas TEA (Princesas)",
+      subtitle: "Guía clínica + 72 Pictogramas ilustrados de Princesas + Tableros opcionales",
+      kicker: "Edición Temática · Princesas",
+      heroImage: "../pictogramas-tea/assets/images/pic-hero.jpg",
+      basePrice: 12,
+      bumpPrice: 5,
+      baseSummary: "Guía Principal + 72 Pictogramas Edición Princesas (2 PDFs)",
+      bumpTitle: "Tableros Imprimibles Primero–Después y Mi Día (A4)",
+      files: [
+        Object.assign({}, basePic.files[0], { thumbSlug: "pictogramas-tea" }),
+        {
+          id: "pic-prin-02",
+          tier: "base",
+          badge: "Bono 1 · Princesas",
+          title: "36 Pictogramas Ilustrados: Rutinas y Comunicación (Princesas)",
+          desc: "4 láminas A4 recortables edición Princesas: 18 rutinas diarias (verde) y 18 comunicación (terracota).",
+          filename: "02-Princesas-Bono-1-Tarjetas-Rutinas-y-Comunicacion-TEA-Pequedoctor.pdf",
+          thumbSlug: "pictogramas-tea",
+          thumb: "assets/pictos-princesas/rut-01.jpg"
+        },
+        {
+          id: "pic-prin-03",
+          tier: "base",
+          badge: "Bono 2 · Princesas",
+          title: "36 Pictogramas Ilustrados: Emociones y Salidas (Princesas)",
+          desc: "4 láminas A4 recortables edición Princesas: 18 emociones y regulación (azul) y 18 salidas y citas (violeta).",
+          filename: "03-Princesas-Bono-2-Tarjetas-Emociones-Sensorial-y-Salidas-TEA-Pequedoctor.pdf",
+          thumbSlug: "pictogramas-tea",
+          thumb: "assets/pictos-princesas/emo-01.jpg"
+        },
+        Object.assign({}, basePic.files[3], { thumbSlug: "pictogramas-tea" })
+      ]
+    };
+  }
+
   cat["bundle-completo"] = {
     slug: "bundle-completo",
     title: "Bundle Completo Academia Pequedoctor (5 Packs)",

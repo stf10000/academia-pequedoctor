@@ -143,7 +143,9 @@
         <option value="loncheras-reales">Pack Loncheras y Comidas Reales</option>
         <option value="rutinas-tea">Pack Rutinas con Calma y Sentido (TEA)</option>
         <option value="inflamacion-conducta">Pack ¿Inflamación o Conducta?</option>
-        <option value="pictogramas-tea">Pack Pictogramas con Sentido (TEA)</option>
+        <option value="pictogramas-tea">Pack Pictogramas con Sentido (TEA · Edición Clásica)</option>
+        <option value="pictogramas-tea-dinosaurios">🦕 Pack Pictogramas con Sentido (TEA · Edición Dinosaurios)</option>
+        <option value="pictogramas-tea-princesas">👑 Pack Pictogramas con Sentido (TEA · Edición Princesas)</option>
       </select>
     </div>
 
@@ -196,7 +198,7 @@
   <script src="../shared/vault-manifest.js"></script>
   <script>
     (function () {
-      const STORAGE_KEY = "pq_unlocked_master_keys_v3";
+      const STORAGE_KEY = "pq_unlocked_master_keys_v4";
       const catalog = window.PEQUEDOCTOR_CATALOG || {};
       const encMaster = window.PEQUEDOCTOR_ENCRYPTED_MASTER_VAULT;
 
@@ -325,6 +327,8 @@
         if (!txt.trim()) return;
 
         if (/bundle-completo|Bundle Completo|Paquete Completo/i.test(txt)) selProduct.value = "bundle-completo";
+        else if (/pictogramas-tea-dinosaurios|Dinosaurios/i.test(txt)) selProduct.value = "pictogramas-tea-dinosaurios";
+        else if (/pictogramas-tea-princesas|Princesas/i.test(txt)) selProduct.value = "pictogramas-tea-princesas";
         else if (/pictogramas-tea|Pictogramas/i.test(txt)) selProduct.value = "pictogramas-tea";
         else if (/inflamacion-conducta|Inflamación|Conducta/i.test(txt)) selProduct.value = "inflamacion-conducta";
         else if (/loncheras-reales|Loncheras/i.test(txt)) selProduct.value = "loncheras-reales";

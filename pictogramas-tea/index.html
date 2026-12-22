@@ -107,49 +107,56 @@
   <section id="muestra-pictogramas" class="band-cream" style="padding: 64px 0; border-top: 1px solid var(--line);">
     <div class="container">
       <div class="section-head">
-        <h2>Muestra real de los 72 pictogramas ilustrados</h2>
-        <p>Así lucen tus tarjetas imprimibles: ilustraciones cálidas sobre fondo blanco y código de color clínico por categoría.</p>
+        <h2>Elige tu temática favorita (72 pictogramas ilustrados)</h2>
+        <p>Toca cada botón para ver la muestra real de sus tarjetas ilustradas sobre fondo blanco y código de color clínico.</p>
       </div>
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 18px;">
+
+      <div id="theme-tabs-preview" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 28px;">
+        <button type="button" class="pq-theme-btn active" data-theme-slug="pictogramas-tea" data-folder="pictos" data-label="Edición Clásica" style="cursor: pointer; border: 2px solid #0F4C5C; background: #0F4C5C; color: #FFFFFF; padding: 10px 20px; border-radius: 999px; font-weight: 700; font-size: 0.94rem;">Edición Clásica</button>
+        <button type="button" class="pq-theme-btn" data-theme-slug="pictogramas-tea-dinosaurios" data-folder="pictos-dinosaurios" data-label="Edición Dinosaurios" style="cursor: pointer; border: 2px solid #2A7F62; background: #FFFFFF; color: #2A7F62; padding: 10px 20px; border-radius: 999px; font-weight: 700; font-size: 0.94rem;">🦕 Dinosaurios</button>
+        <button type="button" class="pq-theme-btn" data-theme-slug="pictogramas-tea-princesas" data-folder="pictos-princesas" data-label="Edición Princesas" style="cursor: pointer; border: 2px solid #C87D55; background: #FFFFFF; color: #C87D55; padding: 10px 20px; border-radius: 999px; font-weight: 700; font-size: 0.94rem;">👑 Princesas</button>
+      </div>
+
+      <div id="picto-preview-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 18px;">
         <div style="background: #FFFFFF; border: 2px solid #2A7F62; border-radius: 16px; padding: 14px; text-align: center; box-shadow: 0 6px 18px rgba(9,50,61,0.06);">
           <span style="display: inline-block; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #2A7F62; margin-bottom: 8px;">Rutinas Diarias</span>
-          <img src="assets/pictos/rut-01.jpg" alt="Pictograma Despertar" style="width: 100%; aspect-ratio: 1/1; object-fit: contain; display: block; margin-bottom: 8px;" />
+          <img data-picto-file="rut-01.jpg" src="assets/pictos/rut-01.jpg" alt="Pictograma Despertar" style="width: 100%; aspect-ratio: 1/1; object-fit: contain; display: block; margin-bottom: 8px;" />
           <strong style="font-size: 0.92rem; color: #09323D; letter-spacing: 0.03em;">DESPERTAR</strong>
         </div>
         <div style="background: #FFFFFF; border: 2px solid #2A7F62; border-radius: 16px; padding: 14px; text-align: center; box-shadow: 0 6px 18px rgba(9,50,61,0.06);">
           <span style="display: inline-block; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #2A7F62; margin-bottom: 8px;">Rutinas Diarias</span>
-          <img src="assets/pictos/rut-04.jpg" alt="Pictograma Cepillar Dientes" style="width: 100%; aspect-ratio: 1/1; object-fit: contain; display: block; margin-bottom: 8px;" />
+          <img data-picto-file="rut-04.jpg" src="assets/pictos/rut-04.jpg" alt="Pictograma Cepillar Dientes" style="width: 100%; aspect-ratio: 1/1; object-fit: contain; display: block; margin-bottom: 8px;" />
           <strong style="font-size: 0.92rem; color: #09323D; letter-spacing: 0.03em;">CEPILLAR DIENTES</strong>
         </div>
         <div style="background: #FFFFFF; border: 2px solid #C87D55; border-radius: 16px; padding: 14px; text-align: center; box-shadow: 0 6px 18px rgba(9,50,61,0.06);">
           <span style="display: inline-block; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #C87D55; margin-bottom: 8px;">Comunicación</span>
-          <img src="assets/pictos/com-01.jpg" alt="Pictograma Ayuda" style="width: 100%; aspect-ratio: 1/1; object-fit: contain; display: block; margin-bottom: 8px;" />
-          <strong style="font-size: 0.92rem; color: #09323D; letter-spacing: 0.03em;">AYUDA</strong>
+          <img data-picto-file="com-01.jpg" src="assets/pictos/com-01.jpg" alt="Pictograma Sí / Ayuda" style="width: 100%; aspect-ratio: 1/1; object-fit: contain; display: block; margin-bottom: 8px;" />
+          <strong style="font-size: 0.92rem; color: #09323D; letter-spacing: 0.03em;">SÍ / AYUDA</strong>
         </div>
         <div style="background: #FFFFFF; border: 2px solid #C87D55; border-radius: 16px; padding: 14px; text-align: center; box-shadow: 0 6px 18px rgba(9,50,61,0.06);">
           <span style="display: inline-block; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #C87D55; margin-bottom: 8px;">Comunicación</span>
-          <img src="assets/pictos/com-04.jpg" alt="Pictograma Agua" style="width: 100%; aspect-ratio: 1/1; object-fit: contain; display: block; margin-bottom: 8px;" />
-          <strong style="font-size: 0.92rem; color: #09323D; letter-spacing: 0.03em;">AGUA</strong>
+          <img data-picto-file="com-04.jpg" src="assets/pictos/com-04.jpg" alt="Pictograma Terminar / Agua" style="width: 100%; aspect-ratio: 1/1; object-fit: contain; display: block; margin-bottom: 8px;" />
+          <strong style="font-size: 0.92rem; color: #09323D; letter-spacing: 0.03em;">TERMINAR / AGUA</strong>
         </div>
         <div style="background: #FFFFFF; border: 2px solid #1D5B79; border-radius: 16px; padding: 14px; text-align: center; box-shadow: 0 6px 18px rgba(9,50,61,0.06);">
           <span style="display: inline-block; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #1D5B79; margin-bottom: 8px;">Emociones y Sensorial</span>
-          <img src="assets/pictos/emo-01.jpg" alt="Pictograma Feliz" style="width: 100%; aspect-ratio: 1/1; object-fit: contain; display: block; margin-bottom: 8px;" />
+          <img data-picto-file="emo-01.jpg" src="assets/pictos/emo-01.jpg" alt="Pictograma Feliz" style="width: 100%; aspect-ratio: 1/1; object-fit: contain; display: block; margin-bottom: 8px;" />
           <strong style="font-size: 0.92rem; color: #09323D; letter-spacing: 0.03em;">FELIZ</strong>
         </div>
         <div style="background: #FFFFFF; border: 2px solid #1D5B79; border-radius: 16px; padding: 14px; text-align: center; box-shadow: 0 6px 18px rgba(9,50,61,0.06);">
           <span style="display: inline-block; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #1D5B79; margin-bottom: 8px;">Emociones y Sensorial</span>
-          <img src="assets/pictos/emo-04.jpg" alt="Pictograma Mucho Ruido" style="width: 100%; aspect-ratio: 1/1; object-fit: contain; display: block; margin-bottom: 8px;" />
-          <strong style="font-size: 0.92rem; color: #09323D; letter-spacing: 0.03em;">MUCHO RUIDO</strong>
+          <img data-picto-file="emo-04.jpg" src="assets/pictos/emo-04.jpg" alt="Pictograma Enojado / Ruido" style="width: 100%; aspect-ratio: 1/1; object-fit: contain; display: block; margin-bottom: 8px;" />
+          <strong style="font-size: 0.92rem; color: #09323D; letter-spacing: 0.03em;">EMOCIONES</strong>
         </div>
         <div style="background: #FFFFFF; border: 2px solid #6A4C93; border-radius: 16px; padding: 14px; text-align: center; box-shadow: 0 6px 18px rgba(9,50,61,0.06);">
           <span style="display: inline-block; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #6A4C93; margin-bottom: 8px;">Salidas y Citas</span>
-          <img src="assets/pictos/sal-01.jpg" alt="Pictograma Pediatra" style="width: 100%; aspect-ratio: 1/1; object-fit: contain; display: block; margin-bottom: 8px;" />
-          <strong style="font-size: 0.92rem; color: #09323D; letter-spacing: 0.03em;">PEDIATRA</strong>
+          <img data-picto-file="sal-01.jpg" src="assets/pictos/sal-01.jpg" alt="Pictograma Casa / Pediatra" style="width: 100%; aspect-ratio: 1/1; object-fit: contain; display: block; margin-bottom: 8px;" />
+          <strong style="font-size: 0.92rem; color: #09323D; letter-spacing: 0.03em;">SALIDAS</strong>
         </div>
         <div style="background: #FFFFFF; border: 2px solid #6A4C93; border-radius: 16px; padding: 14px; text-align: center; box-shadow: 0 6px 18px rgba(9,50,61,0.06);">
           <span style="display: inline-block; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #6A4C93; margin-bottom: 8px;">Salidas y Citas</span>
-          <img src="assets/pictos/sal-06.jpg" alt="Pictograma Esperar" style="width: 100%; aspect-ratio: 1/1; object-fit: contain; display: block; margin-bottom: 8px;" />
-          <strong style="font-size: 0.92rem; color: #09323D; letter-spacing: 0.03em;">ESPERAR</strong>
+          <img data-picto-file="sal-06.jpg" src="assets/pictos/sal-06.jpg" alt="Pictograma Pediatra / Esperar" style="width: 100%; aspect-ratio: 1/1; object-fit: contain; display: block; margin-bottom: 8px;" />
+          <strong style="font-size: 0.92rem; color: #09323D; letter-spacing: 0.03em;">CITAS MÉDICAS</strong>
         </div>
       </div>
     </div>
@@ -237,7 +244,12 @@
         <div class="offer-header">
           <span class="kicker">Acceso Digital Inmediato</span>
           <h2 style="font-family: var(--font-serif); font-size: 2rem; color: var(--teal-deep);">Pack Pictogramas con Sentido (TEA)</h2>
-          <p style="color: var(--muted);">Guía Principal + Bono 1 (36 Pictogramas) + Bono 2 (36 Pictogramas)</p>
+          <p id="selected-theme-subtitle" style="color: var(--muted); font-weight: 600;">Temática seleccionada: Edición Clásica</p>
+          <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 14px 0 4px;">
+            <button type="button" class="pq-theme-btn active" data-theme-slug="pictogramas-tea" data-folder="pictos" data-label="Edición Clásica" style="cursor: pointer; border: 1.5px solid #0F4C5C; background: #0F4C5C; color: #FFFFFF; padding: 7px 14px; border-radius: 999px; font-weight: 700; font-size: 0.84rem;">Clásica</button>
+            <button type="button" class="pq-theme-btn" data-theme-slug="pictogramas-tea-dinosaurios" data-folder="pictos-dinosaurios" data-label="Edición Dinosaurios" style="cursor: pointer; border: 1.5px solid #2A7F62; background: #FFFFFF; color: #2A7F62; padding: 7px 14px; border-radius: 999px; font-weight: 700; font-size: 0.84rem;">🦕 Dinosaurios</button>
+            <button type="button" class="pq-theme-btn" data-theme-slug="pictogramas-tea-princesas" data-folder="pictos-princesas" data-label="Edición Princesas" style="cursor: pointer; border: 1.5px solid #C87D55; background: #FFFFFF; color: #C87D55; padding: 7px 14px; border-radius: 999px; font-weight: 700; font-size: 0.84rem;">👑 Princesas</button>
+          </div>
           <div class="offer-price-row">
             <span class="price-current" id="total-price">$12</span>
             <span class="price-currency">USD · Pago único</span>
@@ -334,5 +346,42 @@
   <script src="../shared/payment-config.js"></script>
   <script src="../shared/catalog-data.js"></script>
   <script src="../shared/checkout.js"></script>
+  <script>
+    (function () {
+      const themeBtns = document.querySelectorAll(".pq-theme-btn");
+      const previewImgs = document.querySelectorAll("#picto-preview-grid img[data-picto-file]");
+      const subtitleEl = document.getElementById("selected-theme-subtitle");
+      const colors = {
+        "pictogramas-tea": "#0F4C5C",
+        "pictogramas-tea-dinosaurios": "#2A7F62",
+        "pictogramas-tea-princesas": "#C87D55"
+      };
+      function applyTheme(slug, folder, label) {
+        document.body.setAttribute("data-product-slug", slug);
+        if (subtitleEl) subtitleEl.textContent = "Temática seleccionada: " + label;
+        previewImgs.forEach(function (img) {
+          const baseSrc = img.getAttribute("src") || "";
+          const prefix = baseSrc.includes("../assets/") ? "../assets/" : "assets/";
+          img.setAttribute("src", prefix + folder + "/" + img.getAttribute("data-picto-file"));
+        });
+        themeBtns.forEach(function (btn) {
+          const isMatch = btn.getAttribute("data-theme-slug") === slug;
+          const col = colors[btn.getAttribute("data-theme-slug")] || "#0F4C5C";
+          btn.style.background = isMatch ? col : "#FFFFFF";
+          btn.style.color = isMatch ? "#FFFFFF" : col;
+          btn.classList.toggle("active", isMatch);
+        });
+      }
+      themeBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          applyTheme(
+            btn.getAttribute("data-theme-slug"),
+            btn.getAttribute("data-folder"),
+            btn.getAttribute("data-label")
+          );
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
