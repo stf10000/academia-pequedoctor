@@ -245,14 +245,36 @@
       <div class="offer-box">
         <div class="offer-header">
           <span class="kicker">Acceso Digital Inmediato</span>
-          <h2 style="font-family: var(--font-serif); font-size: 2rem; color: var(--teal-deep);">Pack Pictogramas con Sentido (TEA)</h2>
-          <p id="selected-theme-subtitle" style="color: var(--muted); font-weight: 600;">Temática seleccionada: Edición Clásica</p>
-          <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 14px 0 4px;">
-            <button type="button" class="pq-theme-btn active" data-theme-slug="pictogramas-tea" data-folder="pictos" data-label="Edición Clásica" style="cursor: pointer; border: 1.5px solid #0F4C5C; background: #0F4C5C; color: #FFFFFF; padding: 7px 14px; border-radius: 999px; font-weight: 700; font-size: 0.84rem;">Clásica</button>
-            <button type="button" class="pq-theme-btn" data-theme-slug="pictogramas-tea-dinosaurios" data-folder="pictos-dinosaurios" data-label="Edición Dinosaurios" style="cursor: pointer; border: 1.5px solid #2A7F62; background: #FFFFFF; color: #2A7F62; padding: 7px 14px; border-radius: 999px; font-weight: 700; font-size: 0.84rem;">🦕 Dinosaurios</button>
-            <button type="button" class="pq-theme-btn" data-theme-slug="pictogramas-tea-princesas" data-folder="pictos-princesas" data-label="Edición Princesas" style="cursor: pointer; border: 1.5px solid #C87D55; background: #FFFFFF; color: #C87D55; padding: 7px 14px; border-radius: 999px; font-weight: 700; font-size: 0.84rem;">👑 Princesas</button>
-            <button type="button" class="pq-theme-btn" data-theme-slug="pictogramas-tea-magos" data-folder="pictos-magos" data-label="Edición Pequeños Magos" style="cursor: pointer; border: 1.5px solid #1D5B79; background: #FFFFFF; color: #1D5B79; padding: 7px 14px; border-radius: 999px; font-weight: 700; font-size: 0.84rem;">🧙 Magos</button>
-            <button type="button" class="pq-theme-btn" data-theme-slug="pictogramas-tea-monstruos" data-folder="pictos-monstruos" data-label="Edición Monstruos Amigables" style="cursor: pointer; border: 1.5px solid #4F9D4A; background: #FFFFFF; color: #4F9D4A; padding: 7px 14px; border-radius: 999px; font-weight: 700; font-size: 0.84rem;">👾 Monstruos</button>
+          <h2 style="font-family: var(--font-serif); font-size: 2rem; color: var(--teal-deep);">Arma tu Pack de Pictogramas (TEA)</h2>
+          <p id="selected-theme-subtitle" style="color: var(--muted); font-weight: 600;">1 temática = $12 · Cada temática extra = +$5 · Las 5 juntas = $25</p>
+
+          <div id="multi-theme-box" style="text-align: left; background: #FAF7F2; border: 1.5px solid #DFD7CA; border-radius: 14px; padding: 14px 16px; margin: 16px 0 8px;">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px;">
+              <strong style="font-size: 0.9rem; color: #09323D;">Elige 1 o varias temáticas (+$5 c/u extra):</strong>
+              <button type="button" id="btn-pick-all-themes" style="cursor: pointer; border: 1.5px solid #C87D55; background: #FBF1EB; color: #C87D55; padding: 5px 12px; border-radius: 999px; font-weight: 800; font-size: 0.78rem;">⭐ Seleccionar las 5 ($25)</button>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px;">
+              <label style="display:flex; align-items:center; gap:8px; background:#fff; border:1px solid #DFD7CA; border-radius:10px; padding:8px 10px; font-size:0.86rem; font-weight:600; color:#09323D; cursor:pointer;">
+                <input type="checkbox" class="picto-multi-check" value="clasica" data-slug="pictogramas-tea" data-label="Edición Clásica" checked style="width:16px; height:16px; accent-color:#0F4C5C;" />
+                Clásica
+              </label>
+              <label style="display:flex; align-items:center; gap:8px; background:#fff; border:1px solid #DFD7CA; border-radius:10px; padding:8px 10px; font-size:0.86rem; font-weight:600; color:#09323D; cursor:pointer;">
+                <input type="checkbox" class="picto-multi-check" value="dinosaurios" data-slug="pictogramas-tea-dinosaurios" data-label="Dinosaurios" style="width:16px; height:16px; accent-color:#2A7F62;" />
+                🦕 Dinosaurios
+              </label>
+              <label style="display:flex; align-items:center; gap:8px; background:#fff; border:1px solid #DFD7CA; border-radius:10px; padding:8px 10px; font-size:0.86rem; font-weight:600; color:#09323D; cursor:pointer;">
+                <input type="checkbox" class="picto-multi-check" value="princesas" data-slug="pictogramas-tea-princesas" data-label="Princesas" style="width:16px; height:16px; accent-color:#C87D55;" />
+                👑 Princesas
+              </label>
+              <label style="display:flex; align-items:center; gap:8px; background:#fff; border:1px solid #DFD7CA; border-radius:10px; padding:8px 10px; font-size:0.86rem; font-weight:600; color:#09323D; cursor:pointer;">
+                <input type="checkbox" class="picto-multi-check" value="magos" data-slug="pictogramas-tea-magos" data-label="Pequeños Magos" style="width:16px; height:16px; accent-color:#1D5B79;" />
+                🧙 Magos
+              </label>
+              <label style="display:flex; align-items:center; gap:8px; background:#fff; border:1px solid #DFD7CA; border-radius:10px; padding:8px 10px; font-size:0.86rem; font-weight:600; color:#09323D; cursor:pointer;">
+                <input type="checkbox" class="picto-multi-check" value="monstruos" data-slug="pictogramas-tea-monstruos" data-label="Monstruos Amigables" style="width:16px; height:16px; accent-color:#4F9D4A;" />
+                👾 Monstruos
+              </label>
+            </div>
           </div>
           <div class="offer-price-row">
             <span class="price-current" id="total-price">$12</span>
@@ -354,6 +376,11 @@
     (function () {
       const themeBtns = document.querySelectorAll(".pq-theme-btn");
       const previewImgs = document.querySelectorAll("#picto-preview-grid img[data-picto-file]");
+      const multiChecks = document.querySelectorAll(".picto-multi-check");
+      const pickAllBtn = document.getElementById("btn-pick-all-themes");
+      const bumpCheck = document.getElementById("bump-checkbox");
+      const totalPriceEl = document.getElementById("total-price");
+      const checkoutBtn = document.getElementById("checkout-btn");
       const subtitleEl = document.getElementById("selected-theme-subtitle");
       const colors = {
         "pictogramas-tea": "#0F4C5C",
@@ -362,9 +389,44 @@
         "pictogramas-tea-magos": "#1D5B79",
         "pictogramas-tea-monstruos": "#4F9D4A"
       };
-      function applyTheme(slug, folder, label) {
+
+      function calcBasePrice(count) {
+        if (count <= 1) return 12;
+        if (count === 2) return 17;
+        if (count === 3) return 22;
+        return 25; // 4 o las 5 juntas = $25 USD (Colección)
+      }
+
+      function syncMultiOffer() {
+        let checked = Array.from(multiChecks).filter((c) => c.checked);
+        if (!checked.length) {
+          multiChecks[0].checked = true;
+          checked = [multiChecks[0]];
+        }
+        const count = checked.length;
+        const basePrice = calcBasePrice(count);
+        const withBump = !!(bumpCheck && bumpCheck.checked);
+        const total = basePrice + (withBump ? 5 : 0);
+        const labels = checked.map((c) => c.getAttribute("data-label"));
+        const slug = count === 5 ? "pictogramas-tea-coleccion" : (count === 1 ? checked[0].getAttribute("data-slug") : "pictogramas-tea-coleccion");
+        const pdfCount = 1 + (count * 2) + (withBump ? 1 : 0);
+
         document.body.setAttribute("data-product-slug", slug);
-        if (subtitleEl) subtitleEl.textContent = "Temática seleccionada: " + label;
+        window.PEQUEDOCTOR_PICTO_OVERRIDE_PRICE = basePrice;
+        window.PEQUEDOCTOR_PICTO_SELECTED_LABELS = labels.join(" + ");
+
+        if (subtitleEl) {
+          subtitleEl.textContent = count === 5
+            ? "⭐ Colección Completa: las 5 temáticas (360 pictogramas)"
+            : `Seleccionado (${count}): ${labels.join(" + ")} (${count * 72} pictogramas)`;
+        }
+        if (totalPriceEl) totalPriceEl.textContent = "$" + total;
+        if (checkoutBtn) {
+          checkoutBtn.textContent = `Obtener mi Pack ahora (${pdfCount} PDFs) — $${total} USD`;
+        }
+      }
+
+      function applyPreviewTheme(slug, folder) {
         previewImgs.forEach(function (img) {
           const baseSrc = img.getAttribute("src") || "";
           const prefix = baseSrc.includes("../assets/") ? "../assets/" : "assets/";
@@ -378,15 +440,31 @@
           btn.classList.toggle("active", isMatch);
         });
       }
+
       themeBtns.forEach(function (btn) {
         btn.addEventListener("click", function () {
-          applyTheme(
+          applyPreviewTheme(
             btn.getAttribute("data-theme-slug"),
-            btn.getAttribute("data-folder"),
-            btn.getAttribute("data-label")
+            btn.getAttribute("data-folder")
           );
         });
       });
+
+      multiChecks.forEach(function (chk) {
+        chk.addEventListener("change", syncMultiOffer);
+      });
+      if (bumpCheck) {
+        bumpCheck.addEventListener("change", function () {
+          setTimeout(syncMultiOffer, 0);
+        });
+      }
+      if (pickAllBtn) {
+        pickAllBtn.addEventListener("click", function () {
+          multiChecks.forEach((c) => { c.checked = true; });
+          syncMultiOffer();
+        });
+      }
+      setTimeout(syncMultiOffer, 50);
     })();
   </script>
 </body>

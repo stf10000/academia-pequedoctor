@@ -85,6 +85,9 @@
 
     function getTotal(withBump) {
       const p = getProduct();
+      if (window.PEQUEDOCTOR_PICTO_OVERRIDE_PRICE != null && p.slug.indexOf("pictogramas-tea") === 0) {
+        return window.PEQUEDOCTOR_PICTO_OVERRIDE_PRICE + (withBump ? p.bumpPrice : 0);
+      }
       return withBump ? p.basePrice + p.bumpPrice : p.basePrice;
     }
 
@@ -208,12 +211,18 @@
       const total = getTotal(withBump);
       summaryPrice.innerHTML = `$${total} <small>USD</small>`;
       const p = getProduct();
+      const extraThemesLabel = window.PEQUEDOCTOR_PICTO_SELECTED_LABELS || "";
+      const summaryLine = extraThemesLabel ? `Guía + ${extraThemesLabel}` : p.baseSummary;
       if (withBump) {
-        summaryTier.textContent = "Pack Completo + Bono Especial (4 Guías en PDF)";
-        summaryDesc.textContent = `${p.baseSummary} + ${p.bumpTitle}`;
+        summaryTier.textContent = p.slug.indexOf("pictogramas-tea") === 0
+          ? "Pack Completo + Tableros Imprimibles A4"
+          : "Pack Completo + Bono Especial (4 Guías en PDF)";
+        summaryDesc.textContent = `${summaryLine} + ${p.bumpTitle}`;
       } else {
-        summaryTier.textContent = "Pack Base (3 Guías en PDF)";
-        summaryDesc.textContent = p.baseSummary;
+        summaryTier.textContent = p.slug.indexOf("pictogramas-tea") === 0
+          ? "Pack Base (Guía + Temáticas elegidas)"
+          : "Pack Base (3 Guías en PDF)";
+        summaryDesc.textContent = summaryLine;
       }
       renderMethodDetails();
     }
@@ -357,9 +366,12 @@
       const methodLabel = methodObj ? methodObj.label : activeMethodKey;
 
       const p = getProduct();
+      const selectedThemesText = window.PEQUEDOCTOR_PICTO_SELECTED_LABELS && p.slug.indexOf("pictogramas-tea") === 0
+        ? `\n• *Temáticas:* ${window.PEQUEDOCTOR_PICTO_SELECTED_LABELS}`
+        : "";
       const text = [
         "🩺 *PEDIDO ACADEMIA PEQUEDOCTOR*",
-        `• *Programa:* ${p.title} [${p.slug}]`,
+        `• *Programa:* ${p.title} [${p.slug}]${selectedThemesText}`,
         `• *Paquete:* ${tierLabel} [${tierCode}] — $${total} USD`,
         `• *Método:* ${methodLabel}`,
         `• *Titular que pagó:* ${payer}`,

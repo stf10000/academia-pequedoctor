@@ -148,7 +148,19 @@
         <option value="pictogramas-tea-princesas">👑 Pack Pictogramas con Sentido (TEA · Edición Princesas)</option>
         <option value="pictogramas-tea-magos">🧙 Pack Pictogramas con Sentido (TEA · Edición Pequeños Magos)</option>
         <option value="pictogramas-tea-monstruos">👾 Pack Pictogramas con Sentido (TEA · Edición Monstruos Amigables)</option>
+        <option value="pictogramas-tea-coleccion">⭐ Pictogramas TEA — Dúo / Multi-Temática / Colección 5</option>
       </select>
+    </div>
+
+    <div class="field" id="picto-themes-picker" style="display:none; background:#FAF7F2; border:1px solid #DFD7CA; border-radius:12px; padding:12px;">
+      <label style="margin-bottom:8px;">Temáticas de pictogramas a incluir en este enlace (sin repetir Guía ni Tableros)</label>
+      <div style="display:flex; flex-wrap:wrap; gap:8px;">
+        <label style="display:inline-flex; align-items:center; gap:6px; font-size:0.86rem; cursor:pointer; background:#fff; padding:5px 10px; border-radius:8px; border:1px solid #DFD7CA;"><input type="checkbox" class="dsp-theme-chk" value="clasica" checked /> Clásica</label>
+        <label style="display:inline-flex; align-items:center; gap:6px; font-size:0.86rem; cursor:pointer; background:#fff; padding:5px 10px; border-radius:8px; border:1px solid #DFD7CA;"><input type="checkbox" class="dsp-theme-chk" value="dinosaurios" /> Dinosaurios</label>
+        <label style="display:inline-flex; align-items:center; gap:6px; font-size:0.86rem; cursor:pointer; background:#fff; padding:5px 10px; border-radius:8px; border:1px solid #DFD7CA;"><input type="checkbox" class="dsp-theme-chk" value="princesas" /> Princesas</label>
+        <label style="display:inline-flex; align-items:center; gap:6px; font-size:0.86rem; cursor:pointer; background:#fff; padding:5px 10px; border-radius:8px; border:1px solid #DFD7CA;"><input type="checkbox" class="dsp-theme-chk" value="magos" /> Magos</label>
+        <label style="display:inline-flex; align-items:center; gap:6px; font-size:0.86rem; cursor:pointer; background:#fff; padding:5px 10px; border-radius:8px; border:1px solid #DFD7CA;"><input type="checkbox" class="dsp-theme-chk" value="monstruos" /> Monstruos</label>
+      </div>
     </div>
 
     <div class="field">
@@ -322,6 +334,9 @@
         el.addEventListener("input", refreshGeneratedLink);
         el.addEventListener("change", refreshGeneratedLink);
       });
+      document.querySelectorAll(".dsp-theme-chk").forEach((el) => {
+        el.addEventListener("change", refreshGeneratedLink);
+      });
 
       // Auto-detector al pegar mensaje de WhatsApp
       document.getElementById("paste-order").addEventListener("input", (e) => {
@@ -329,6 +344,20 @@
         if (!txt.trim()) return;
 
         if (/bundle-completo|Bundle Completo|Paquete Completo/i.test(txt)) selProduct.value = "bundle-completo";
+        else if (/pictogramas-tea-coleccion|Colección Completa|Temáticas:/i.test(txt)) {
+          selProduct.value = "pictogramas-tea-coleccion";
+          const mapChecks = [
+            ["clasica", /Clásica/i],
+            ["dinosaurios", /Dinosaurios/i],
+            ["princesas", /Princesas/i],
+            ["magos", /Magos/i],
+            ["monstruos", /Monstruos/i]
+          ];
+          document.querySelectorAll(".dsp-theme-chk").forEach((c) => {
+            const pair = mapChecks.find((m) => m[0] === c.value);
+            c.checked = pair ? pair[1].test(txt) : false;
+          });
+        }
         else if (/pictogramas-tea-dinosaurios|Dinosaurios/i.test(txt)) selProduct.value = "pictogramas-tea-dinosaurios";
         else if (/pictogramas-tea-princesas|Princesas/i.test(txt)) selProduct.value = "pictogramas-tea-princesas";
         else if (/pictogramas-tea-magos|Magos/i.test(txt)) selProduct.value = "pictogramas-tea-magos";
@@ -357,18 +386,43 @@
         const product = catalog[slug];
         if (!product) return null;
 
-        const baseCount = product.files.filter((f) => f.tier === "base").length;
-        const fullCount = product.files.length;
+        const themePickerEl = document.getElementById("picto-themes-picker");
+        const isMultiPicto = slug === "pictogramas-tea-coleccion";
+        if (themePickerEl) themePickerEl.style.display = isMultiPicto ? "block" : "none";
+
+        let allowedFiles = product.files.filter((f) => selectedTier === "FULL" || f.tier === "base");
+        if (isMultiPicto && window.PEQUEDOCTOR_PICTO_THEMES) {
+          const picked = Array.from(document.querySelectorAll(".dsp-theme-chk"))
+            .filter((c) => c.checked)
+            .map((c) => c.value);
+          const wantedIds = new Set(["pic-01"]);
+          picked.forEach((k) => {
+            const t = window.PEQUEDOCTOR_PICTO_THEMES[k];
+            if (t) t.ids.forEach((id) => wantedIds.add(id));
+          });
+          if (selectedTier === "FULL") wantedIds.add("pic-04");
+          allowedFiles = product.files.filter((f) => wantedIds.has(f.id));
+        }
+
         const baseBtn = document.querySelector('.tier-option[data-tier="BASE"]');
         const fullBtn = document.querySelector('.tier-option[data-tier="FULL"]');
         if (baseBtn && fullBtn) {
-          baseBtn.querySelector("strong").textContent = `Pack Base ($${product.basePrice} USD)`;
-          baseBtn.querySelector("span").textContent = `Desbloquea ${baseCount} PDFs`;
-          fullBtn.querySelector("strong").textContent = `Pack Completo ($${product.basePrice + product.bumpPrice} USD)`;
-          fullBtn.querySelector("span").textContent = `Desbloquea los ${fullCount} PDFs (+ Extras)`;
+          if (isMultiPicto) {
+            const pCount = Array.from(document.querySelectorAll(".dsp-theme-chk")).filter((c) => c.checked).length;
+            const dynBase = pCount <= 1 ? 12 : (pCount === 2 ? 17 : (pCount === 3 ? 22 : 25));
+            const basePdfNum = 1 + (pCount * 2);
+            baseBtn.querySelector("strong").textContent = `Sin Tableros ($${dynBase} USD)`;
+            baseBtn.querySelector("span").textContent = `Desbloquea ${basePdfNum} PDFs`;
+            fullBtn.querySelector("strong").textContent = `Con Tableros A4 ($${dynBase + 5} USD)`;
+            fullBtn.querySelector("span").textContent = `Desbloquea ${basePdfNum + 1} PDFs (+ Tableros)`;
+          } else {
+            const baseCount = product.files.filter((f) => f.tier === "base").length;
+            baseBtn.querySelector("strong").textContent = `Pack Base ($${product.basePrice} USD)`;
+            baseBtn.querySelector("span").textContent = `Desbloquea ${baseCount} PDFs`;
+            fullBtn.querySelector("strong").textContent = `Pack Completo ($${product.basePrice + product.bumpPrice} USD)`;
+            fullBtn.querySelector("span").textContent = `Desbloquea los ${product.files.length} PDFs (+ Extras)`;
+          }
         }
-
-        const allowedFiles = product.files.filter((f) => selectedTier === "FULL" || f.tier === "base");
         const k = {};
         allowedFiles.forEach((f) => {
           k[f.id] = masterKeys[f.id];

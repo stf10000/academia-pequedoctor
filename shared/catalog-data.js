@@ -426,6 +426,44 @@ window.PEQUEDOCTOR_CATALOG = {
     };
   }
 
+  const pictoThemeFiles = {
+    clasica: { label: "Edición Clásica", ids: ["pic-02", "pic-03"] },
+    dinosaurios: { label: "Dinosaurios", ids: ["pic-dino-02", "pic-dino-03"] },
+    princesas: { label: "Princesas", ids: ["pic-prin-02", "pic-prin-03"] },
+    magos: { label: "Pequeños Magos", ids: ["pic-mago-02", "pic-mago-03"] },
+    monstruos: { label: "Monstruos Amigables", ids: ["pic-mons-02", "pic-mons-03"] }
+  };
+  window.PEQUEDOCTOR_PICTO_THEMES = pictoThemeFiles;
+
+  if (basePic) {
+    const allThemeFiles = [];
+    ["pictogramas-tea", "pictogramas-tea-dinosaurios", "pictogramas-tea-princesas", "pictogramas-tea-magos", "pictogramas-tea-monstruos"].forEach((s) => {
+      const p = cat[s];
+      if (!p) return;
+      allThemeFiles.push(
+        Object.assign({}, p.files[1], { thumbSlug: "pictogramas-tea" }),
+        Object.assign({}, p.files[2], { thumbSlug: "pictogramas-tea" })
+      );
+    });
+    cat["pictogramas-tea-coleccion"] = {
+      slug: "pictogramas-tea-coleccion",
+      title: "Colección Completa Pictogramas con Sentido (5 Temáticas · 360 tarjetas)",
+      shortTitle: "Colección 5 Temáticas TEA",
+      subtitle: "Guía clínica + las 5 temáticas completas (Clásica, Dinosaurios, Princesas, Magos y Monstruos)",
+      kicker: "Colección Completa · 360 Pictogramas",
+      heroImage: "../pictogramas-tea/assets/images/pic-hero.jpg",
+      basePrice: 25,
+      bumpPrice: 5,
+      baseSummary: "Guía Principal + las 5 temáticas (11 PDFs · 360 pictogramas)",
+      bumpTitle: "Tableros Imprimibles Primero–Después y Mi Día (A4)",
+      files: [
+        Object.assign({}, basePic.files[0], { thumbSlug: "pictogramas-tea" }),
+        ...allThemeFiles,
+        Object.assign({}, basePic.files[3], { thumbSlug: "pictogramas-tea" })
+      ]
+    };
+  }
+
   cat["bundle-completo"] = {
     slug: "bundle-completo",
     title: "Bundle Completo Academia Pequedoctor (5 Packs)",
