@@ -115,6 +115,8 @@
         <button type="button" class="pq-theme-btn active" data-theme-slug="pictogramas-tea" data-folder="pictos" data-label="Edición Clásica" style="cursor: pointer; border: 2px solid #0F4C5C; background: #0F4C5C; color: #FFFFFF; padding: 10px 20px; border-radius: 999px; font-weight: 700; font-size: 0.94rem;">Edición Clásica</button>
         <button type="button" class="pq-theme-btn" data-theme-slug="pictogramas-tea-dinosaurios" data-folder="pictos-dinosaurios" data-label="Edición Dinosaurios" style="cursor: pointer; border: 2px solid #2A7F62; background: #FFFFFF; color: #2A7F62; padding: 10px 20px; border-radius: 999px; font-weight: 700; font-size: 0.94rem;">🦕 Dinosaurios</button>
         <button type="button" class="pq-theme-btn" data-theme-slug="pictogramas-tea-princesas" data-folder="pictos-princesas" data-label="Edición Princesas" style="cursor: pointer; border: 2px solid #C87D55; background: #FFFFFF; color: #C87D55; padding: 10px 20px; border-radius: 999px; font-weight: 700; font-size: 0.94rem;">👑 Princesas</button>
+        <button type="button" class="pq-theme-btn" data-theme-slug="pictogramas-tea-magos" data-folder="pictos-magos" data-label="Edición Pequeños Magos" style="cursor: pointer; border: 2px solid #1D5B79; background: #FFFFFF; color: #1D5B79; padding: 10px 20px; border-radius: 999px; font-weight: 700; font-size: 0.94rem;">🧙 Pequeños Magos</button>
+        <button type="button" class="pq-theme-btn" data-theme-slug="pictogramas-tea-monstruos" data-folder="pictos-monstruos" data-label="Edición Monstruos Amigables" style="cursor: pointer; border: 2px solid #4F9D4A; background: #FFFFFF; color: #4F9D4A; padding: 10px 20px; border-radius: 999px; font-weight: 700; font-size: 0.94rem;">👾 Monstruos</button>
       </div>
 
       <div id="picto-preview-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 18px;">
@@ -249,6 +251,8 @@
             <button type="button" class="pq-theme-btn active" data-theme-slug="pictogramas-tea" data-folder="pictos" data-label="Edición Clásica" style="cursor: pointer; border: 1.5px solid #0F4C5C; background: #0F4C5C; color: #FFFFFF; padding: 7px 14px; border-radius: 999px; font-weight: 700; font-size: 0.84rem;">Clásica</button>
             <button type="button" class="pq-theme-btn" data-theme-slug="pictogramas-tea-dinosaurios" data-folder="pictos-dinosaurios" data-label="Edición Dinosaurios" style="cursor: pointer; border: 1.5px solid #2A7F62; background: #FFFFFF; color: #2A7F62; padding: 7px 14px; border-radius: 999px; font-weight: 700; font-size: 0.84rem;">🦕 Dinosaurios</button>
             <button type="button" class="pq-theme-btn" data-theme-slug="pictogramas-tea-princesas" data-folder="pictos-princesas" data-label="Edición Princesas" style="cursor: pointer; border: 1.5px solid #C87D55; background: #FFFFFF; color: #C87D55; padding: 7px 14px; border-radius: 999px; font-weight: 700; font-size: 0.84rem;">👑 Princesas</button>
+            <button type="button" class="pq-theme-btn" data-theme-slug="pictogramas-tea-magos" data-folder="pictos-magos" data-label="Edición Pequeños Magos" style="cursor: pointer; border: 1.5px solid #1D5B79; background: #FFFFFF; color: #1D5B79; padding: 7px 14px; border-radius: 999px; font-weight: 700; font-size: 0.84rem;">🧙 Magos</button>
+            <button type="button" class="pq-theme-btn" data-theme-slug="pictogramas-tea-monstruos" data-folder="pictos-monstruos" data-label="Edición Monstruos Amigables" style="cursor: pointer; border: 1.5px solid #4F9D4A; background: #FFFFFF; color: #4F9D4A; padding: 7px 14px; border-radius: 999px; font-weight: 700; font-size: 0.84rem;">👾 Monstruos</button>
           </div>
           <div class="offer-price-row">
             <span class="price-current" id="total-price">$12</span>
@@ -354,7 +358,9 @@
       const colors = {
         "pictogramas-tea": "#0F4C5C",
         "pictogramas-tea-dinosaurios": "#2A7F62",
-        "pictogramas-tea-princesas": "#C87D55"
+        "pictogramas-tea-princesas": "#C87D55",
+        "pictogramas-tea-magos": "#1D5B79",
+        "pictogramas-tea-monstruos": "#4F9D4A"
       };
       function applyTheme(slug, folder, label) {
         document.body.setAttribute("data-product-slug", slug);

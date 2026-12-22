@@ -350,6 +350,80 @@ window.PEQUEDOCTOR_CATALOG = {
         Object.assign({}, basePic.files[3], { thumbSlug: "pictogramas-tea" })
       ]
     };
+
+    cat["pictogramas-tea-magos"] = {
+      slug: "pictogramas-tea-magos",
+      title: "Pack Pictogramas con Sentido — Edición Pequeños Magos (TEA)",
+      shortTitle: "Pictogramas TEA (Pequeños Magos)",
+      subtitle: "Guía clínica + 72 Pictogramas ilustrados de Pequeños Magos + Tableros opcionales",
+      kicker: "Edición Temática · Pequeños Magos",
+      heroImage: "../pictogramas-tea/assets/images/pic-hero.jpg",
+      basePrice: 12,
+      bumpPrice: 5,
+      baseSummary: "Guía Principal + 72 Pictogramas Edición Pequeños Magos (2 PDFs)",
+      bumpTitle: "Tableros Imprimibles Primero–Después y Mi Día (A4)",
+      files: [
+        Object.assign({}, basePic.files[0], { thumbSlug: "pictogramas-tea" }),
+        {
+          id: "pic-mago-02",
+          tier: "base",
+          badge: "Bono 1 · Pequeños Magos",
+          title: "36 Pictogramas Ilustrados: Rutinas y Comunicación (Pequeños Magos)",
+          desc: "4 láminas A4 recortables edición Pequeños Magos: 18 rutinas diarias (verde) y 18 comunicación (terracota).",
+          filename: "02-Magos-Bono-1-Tarjetas-Rutinas-y-Comunicacion-TEA-Pequedoctor.pdf",
+          thumbSlug: "pictogramas-tea",
+          thumb: "assets/pictos-magos/rut-01.jpg"
+        },
+        {
+          id: "pic-mago-03",
+          tier: "base",
+          badge: "Bono 2 · Pequeños Magos",
+          title: "36 Pictogramas Ilustrados: Emociones y Salidas (Pequeños Magos)",
+          desc: "4 láminas A4 recortables edición Pequeños Magos: 18 emociones y regulación (azul) y 18 salidas y citas (violeta).",
+          filename: "03-Magos-Bono-2-Tarjetas-Emociones-Sensorial-y-Salidas-TEA-Pequedoctor.pdf",
+          thumbSlug: "pictogramas-tea",
+          thumb: "assets/pictos-magos/emo-01.jpg"
+        },
+        Object.assign({}, basePic.files[3], { thumbSlug: "pictogramas-tea" })
+      ]
+    };
+
+    cat["pictogramas-tea-monstruos"] = {
+      slug: "pictogramas-tea-monstruos",
+      title: "Pack Pictogramas con Sentido — Edición Monstruos Amigables (TEA)",
+      shortTitle: "Pictogramas TEA (Monstruos)",
+      subtitle: "Guía clínica + 72 Pictogramas ilustrados de Monstruos Amigables + Tableros opcionales",
+      kicker: "Edición Temática · Monstruos Amigables",
+      heroImage: "../pictogramas-tea/assets/images/pic-hero.jpg",
+      basePrice: 12,
+      bumpPrice: 5,
+      baseSummary: "Guía Principal + 72 Pictogramas Edición Monstruos Amigables (2 PDFs)",
+      bumpTitle: "Tableros Imprimibles Primero–Después y Mi Día (A4)",
+      files: [
+        Object.assign({}, basePic.files[0], { thumbSlug: "pictogramas-tea" }),
+        {
+          id: "pic-mons-02",
+          tier: "base",
+          badge: "Bono 1 · Monstruos",
+          title: "36 Pictogramas Ilustrados: Rutinas y Comunicación (Monstruos Amigables)",
+          desc: "4 láminas A4 recortables edición Monstruos Amigables: 18 rutinas diarias (verde) y 18 comunicación (terracota).",
+          filename: "02-Monstruos-Bono-1-Tarjetas-Rutinas-y-Comunicacion-TEA-Pequedoctor.pdf",
+          thumbSlug: "pictogramas-tea",
+          thumb: "assets/pictos-monstruos/rut-01.jpg"
+        },
+        {
+          id: "pic-mons-03",
+          tier: "base",
+          badge: "Bono 2 · Monstruos",
+          title: "36 Pictogramas Ilustrados: Emociones y Salidas (Monstruos Amigables)",
+          desc: "4 láminas A4 recortables edición Monstruos Amigables: 18 emociones y regulación (azul) y 18 salidas y citas (violeta).",
+          filename: "03-Monstruos-Bono-2-Tarjetas-Emociones-Sensorial-y-Salidas-TEA-Pequedoctor.pdf",
+          thumbSlug: "pictogramas-tea",
+          thumb: "assets/pictos-monstruos/emo-01.jpg"
+        },
+        Object.assign({}, basePic.files[3], { thumbSlug: "pictogramas-tea" })
+      ]
+    };
   }
 
   cat["bundle-completo"] = {
