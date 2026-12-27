@@ -275,6 +275,9 @@
                 👾 Monstruos
               </label>
             </div>
+            <div id="picto-free-5th-tip" style="display:none; margin-top:10px; background:#E8F5E9; border:1px solid #81C784; color:#1B5E20; border-radius:10px; padding:8px 12px; font-size:0.84rem; font-weight:700; text-align:center;">
+              🎉 ¡Con 4 temáticas ya alcanzaste el tope de $25 USD! Marca la 5.ª temática <strong>gratis</strong>.
+            </div>
           </div>
           <div class="offer-price-row">
             <span class="price-current" id="total-price">$12</span>
@@ -284,8 +287,8 @@
 
         <ul class="feature-list">
           <li><strong>Guía Principal "Pictogramas con Sentido (TEA)"</strong> (PDF editorial completo)</li>
-          <li><strong>Bono 1:</strong> 36 Pictogramas Ilustrados de Rutinas y Comunicación Básica</li>
-          <li><strong>Bono 2:</strong> 36 Pictogramas Ilustrados de Emociones, Sensorial y Salidas</li>
+          <li id="picto-bullet-b1"><strong>Bono 1:</strong> 36 Pictogramas Ilustrados de Rutinas y Comunicación Básica</li>
+          <li id="picto-bullet-b2"><strong>Bono 2:</strong> 36 Pictogramas Ilustrados de Emociones, Sensorial y Salidas</li>
           <li>Descarga inmediata en PDF individual o paquete .ZIP</li>
         </ul>
 
@@ -293,7 +296,7 @@
           <input type="checkbox" id="bump-checkbox" />
           <div>
             <div class="order-bump-title">SÍ, quiero agregar los Tableros Imprimibles Primero–Después y Termómetro de Calma (+$5 USD)</div>
-            <div class="order-bump-desc">
+            <div class="order-bump-desc" id="picto-bump-desc">
               Añade las plantillas tamaño A4 listas para plastificar y usar con velcro junto a tus 72 tarjetas (Primero–Después, Secuencia de 5 pasos y Termómetro de Calma).
             </div>
           </div>
@@ -415,10 +418,33 @@
         window.PEQUEDOCTOR_PICTO_OVERRIDE_PRICE = basePrice;
         window.PEQUEDOCTOR_PICTO_SELECTED_LABELS = labels.join(" + ");
 
+        const totalCards = count * 72;
+        const perHalf = count * 36;
+        const tipEl = document.getElementById("picto-free-5th-tip");
+        const bulletB1 = document.getElementById("picto-bullet-b1");
+        const bulletB2 = document.getElementById("picto-bullet-b2");
+        const bumpDesc = document.getElementById("picto-bump-desc");
+
         if (subtitleEl) {
           subtitleEl.textContent = count === 5
             ? "⭐ Colección Completa: las 5 temáticas (360 pictogramas)"
-            : `Seleccionado (${count}): ${labels.join(" + ")} (${count * 72} pictogramas)`;
+            : `Seleccionado (${count}): ${labels.join(" + ")} (${totalCards} pictogramas)`;
+        }
+        if (tipEl) {
+          tipEl.style.display = count === 4 ? "block" : "none";
+        }
+        if (bulletB1) {
+          bulletB1.innerHTML = count === 1
+            ? "<strong>Bono 1:</strong> 36 Pictogramas Ilustrados de Rutinas y Comunicación Básica"
+            : `<strong>Bonos de Rutinas y Comunicación:</strong> ${perHalf} Pictogramas (${count} temáticas)`;
+        }
+        if (bulletB2) {
+          bulletB2.innerHTML = count === 1
+            ? "<strong>Bono 2:</strong> 36 Pictogramas Ilustrados de Emociones, Sensorial y Salidas"
+            : `<strong>Bonos de Emociones, Sensorial y Salidas:</strong> ${perHalf} Pictogramas (${count} temáticas)`;
+        }
+        if (bumpDesc) {
+          bumpDesc.textContent = `Añade las plantillas tamaño A4 listas para plastificar y usar con velcro junto a tus ${totalCards} tarjetas (Primero–Después, Secuencia de 5 pasos y Termómetro de Calma).`;
         }
         if (totalPriceEl) totalPriceEl.textContent = "$" + total;
         if (checkoutBtn) {
