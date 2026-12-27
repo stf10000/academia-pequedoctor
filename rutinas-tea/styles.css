@@ -46,6 +46,8 @@ body {
 .nav-links { display: flex; align-items: center; gap: 28px; }
 .nav-links a { text-decoration: none; color: var(--ink); font-size: 0.92rem; font-weight: 500; transition: color 0.2s; }
 .nav-links a:hover { color: var(--teal); }
+.nav-links a.btn-primary, .nav-links a.btn-terracotta { color: var(--white); }
+.nav-links a.btn-primary:hover, .nav-links a.btn-terracotta:hover { color: var(--white); }
 
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
