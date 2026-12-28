@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tracker de Sueño de 21 Días (Imprimible Gratis) — Pequedoctor</title>
+  <meta name="description" content="Descarga e imprime gratis el Tracker de Sueño de 21 Días del Dr. Stefano Pozzobon (@pequedoctor), anexo oficial del libro 21 Noches para Dormir Mejor." />
+  <meta property="og:title" content="Tracker de Sueño de 21 Días (Imprimible Gratis) — Pequedoctor" />
+  <meta property="og:description" content="Hoja imprimible en 1 página para registrar horarios, despertares, rutina y avances noche a noche durante 21 días." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #FAF7F2;
+      --white: #FFFFFF;
+      --teal: #0F4C5C;
+      --teal-deep: #09323D;
+      --teal-soft: #EBF2F2;
+      --terracotta: #C87D55;
+      --terracotta-dark: #A9603A;
+      --ink: #1F2A2D;
+      --muted: #5A6B70;
+      --line: #DFD7CA;
+      --font-serif: 'Fraunces', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', 'Segoe UI', -apple-system, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--font-sans); background: var(--cream); color: var(--ink); line-height: 1.45; -webkit-font-smoothing: antialiased; }
+    .topbar { background: var(--teal-deep); color: #fff; padding: 10px 18px; font-size: 0.85rem; }
+    .topbar-inner { max-width: 860px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .topbar a { color: #fff; text-decoration: none; font-weight: 600; opacity: 0.92; }
+    .topbar a:hover { opacity: 1; text-decoration: underline; }
+
+    .actions-bar { max-width: 860px; margin: 20px auto 14px; padding: 0 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .actions-bar p { font-size: 0.9rem; color: var(--muted); }
+    .btn-print {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--terracotta); color: #fff; border: none; border-radius: 999px;
+      padding: 12px 24px; font-family: var(--font-sans); font-size: 0.94rem; font-weight: 700;
+      cursor: pointer; box-shadow: 0 8px 20px rgba(200, 125, 85, 0.28);
+    }
+    .btn-print:hover { background: var(--terracotta-dark); }
+
+    .sheet-wrap { max-width: 860px; margin: 0 auto 28px; padding: 0 18px; }
+    .tracker-sheet {
+      background: var(--white); border: 2px solid var(--teal); border-radius: 18px;
+      padding: 24px 26px; box-shadow: 0 18px 42px rgba(9, 50, 61, 0.08);
+    }
+    .tracker-head { text-align: center; border-bottom: 2px solid var(--teal-soft); padding-bottom: 12px; margin-bottom: 12px; }
+    .tracker-logo { width: 54px; height: 54px; object-fit: contain; display: block; margin: 0 auto 6px; border-radius: 12px; }
+    .kicker { display: inline-block; background: var(--teal-soft); color: var(--teal); font-size: 0.7rem; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase; padding: 3px 11px; border-radius: 999px; margin-bottom: 6px; }
+    .tracker-head h1 { font-family: var(--font-serif); font-size: clamp(1.5rem, 3vw, 1.95rem); color: var(--teal-deep); line-height: 1.15; margin-bottom: 4px; }
+    .tracker-head p { font-size: 0.84rem; color: var(--muted); }
+
+    .meta-row { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; background: #FAF7F2; border-radius: 10px; padding: 9px 14px; margin-bottom: 12px; font-size: 0.82rem; font-weight: 600; color: var(--teal-deep); }
+    .fill-line { display: inline-block; min-width: 90px; border-bottom: 1.5px solid var(--teal-deep); height: 13px; vertical-align: bottom; margin-left: 4px; }
+
+    .table-scroll { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+    th {
+      background: var(--teal); color: #fff; padding: 7px 6px; text-align: center;
+      font-weight: 700; font-size: 0.74rem; letter-spacing: 0.02em; border: 1px solid var(--teal-deep);
+    }
+    td {
+      border: 1px solid #D8CFC2; padding: 6px 6px; height: 26px; text-align: center; color: var(--ink);
+    }
+    tr:nth-child(even) td { background: #FCFBF8; }
+    tr.phase-row td { background: var(--teal-soft) !important; color: var(--teal-deep); font-weight: 800; font-size: 0.73rem; text-align: left; padding: 4px 10px; height: auto; text-transform: uppercase; letter-spacing: 0.05em; }
+    td.col-day { font-weight: 800; color: var(--teal-deep); width: 52px; }
+    td.col-check { width: 92px; color: #9AA7AA; font-size: 0.9rem; }
+    td.col-notes { text-align: left; width: 34%; }
+
+    .sheet-footer { text-align: center; margin-top: 12px; font-size: 0.74rem; color: var(--muted); }
+    .sheet-footer strong { color: var(--teal-deep); }
+
+    .cta-box { max-width: 860px; margin: 0 auto 48px; padding: 0 18px; }
+    .cta-inner { background: var(--white); border: 1px solid var(--line); border-radius: 18px; padding: 20px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; box-shadow: 0 8px 24px rgba(9, 50, 61, 0.05); }
+    .cta-inner h3 { font-family: var(--font-serif); color: var(--teal-deep); font-size: 1.12rem; margin-bottom: 3px; }
+    .cta-inner p { font-size: 0.85rem; color: var(--muted); }
+    .cta-links { display: flex; flex-wrap: wrap; gap: 10px; }
+    .cta-link { display: inline-block; padding: 9px 16px; border-radius: 999px; font-size: 0.84rem; font-weight: 700; text-decoration: none; }
+    .cta-link.primary { background: var(--teal); color: #fff; }
+    .cta-link.secondary { background: var(--teal-soft); color: var(--teal-deep); }
+
+    @media print {
+      @page { size: portrait; margin: 8mm; }
+      body { background: #FFFFFF !important; }
+      .no-print { display: none !important; }
+      .sheet-wrap { max-width: 100%; margin: 0; padding: 0; }
+      .tracker-sheet { border: 2px solid var(--teal); box-shadow: none; padding: 12px 14px; border-radius: 10px; }
+      .tracker-logo { width: 42px; height: 42px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      th, tr.phase-row td, tr:nth-child(even) td { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      td { height: 22px; padding: 3px 5px; }
+      .meta-row { padding: 6px 12px; margin-bottom: 8px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar no-print">
+    <div class="topbar-inner">
+      <a href="https://pequedoctor.wordpress.com/">← Volver a Pequedoctor Web</a>
+      <a href="https://pequedoctor.wordpress.com/recursos-gratuitos/">Recursos Gratuitos</a>
+    </div>
+  </div>
+
+  <div class="actions-bar no-print">
+    <p><strong>Anexo oficial del libro</strong> · Optimizado para imprimir en 1 sola hoja (Carta o A4).</p>
+    <button type="button" class="btn-print" onclick="window.print()">🖨️ Imprimir / Guardar en PDF</button>
+  </div>
+
+  <main class="sheet-wrap">
+    <div class="tracker-sheet">
+      <div class="tracker-head">
+        <img src="../shared/logo-pequedoctor.png" alt="Logo Pequedoctor" class="tracker-logo" />
+        <div class="kicker">Anexo imprimible · Pequedoctor</div>
+        <h1>Tracker de Sueño de 21 Días</h1>
+        <p>«Dormir bien no es solo cerrar los ojos. Es crecer, sanar y soñar.» · Dr. Stefano Pozzobon (@pequedoctor)</p>
+      </div>
+
+      <div class="meta-row">
+        <span>Nombre del peque: <span class="fill-line" style="min-width:130px;"></span></span>
+        <span>Edad: <span class="fill-line" style="min-width:60px;"></span></span>
+        <span>Fecha inicio: <span class="fill-line" style="min-width:95px;"></span></span>
+      </div>
+
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Noche</th>
+              <th>Hora cama</th>
+              <th>Se durmió</th>
+              <th>Despertares</th>
+              <th>Rutina ✓</th>
+              <th>Observaciones / Ánimo mañana</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="phase-row"><td colspan="6">Fase 1 · Ordenar el ambiente y el reloj biológico (Días 1–7)</td></tr>
+            <tr><td class="col-day">Día 1</td><td></td><td></td><td></td><td class="col-check">☐</td><td class="col-notes"></td></tr>
+            <tr><td class="col-day">Día 2</td><td></td><td></td><td></td><td class="col-check">☐</td><td class="col-notes"></td></tr>
+            <tr><td class="col-day">Día 3</td><td></td><td></td><td></td><td class="col-check">☐</td><td class="col-notes"></td></tr>
+            <tr><td class="col-day">Día 4</td><td></td><td></td><td></td><td class="col-check">☐</td><td class="col-notes"></td></tr>
+            <tr><td class="col-day">Día 5</td><td></td><td></td><td></td><td class="col-check">☐</td><td class="col-notes"></td></tr>
+            <tr><td class="col-day">Día 6</td><td></td><td></td><td></td><td class="col-check">☐</td><td class="col-notes"></td></tr>
+            <tr><td class="col-day">Día 7</td><td></td><td></td><td></td><td class="col-check">☐</td><td class="col-notes"></td></tr>
+
+            <tr class="phase-row"><td colspan="6">Fase 2 · Ajustar cena, eje intestino–sueño y señales (Días 8–14)</td></tr>
+            <tr><td class="col-day">Día 8</td><td></td><td></td><td></td><td class="col-check">☐</td><td class="col-notes"></td></tr>
+            <tr><td class="col-day">Día 9</td><td></td><td></td><td></td><td class="col-check">☐</td><td class="col-notes"></td></tr>
+            <tr><td class="col-day">Día 10</td><td></td><td></td><td></td><td class="col-check">☐</td><td class="col-notes"></td></tr>
+            <tr><td class="col-day">Día 11</td><td></td><td></td><td></td><td class="col-check">☐</td><td class="col-notes"></td></tr>
+            <tr><td class="col-day">Día 12</td><td></td><td></td><td></td><td class="col-check">☐</td><td class="col-notes"></td></tr>
+            <tr><td class="col-day">Día 13</td><td></td><td></td><td></td><td class="col-check">☐</td><td class="col-notes"></td></tr>
+            <tr><td class="col-day">Día 14</td><td></td><td></td><td></td><td class="col-check">☐</td><td class="col-notes"></td></tr>
+
+            <tr class="phase-row"><td colspan="6">Fase 3 · Consolidar calma y autonomía (Días 15–21)</td></tr>
+            <tr><td class="col-day">Día 15</td><td></td><td></td><td></td><td class="col-check">☐</td><td class="col-notes"></td></tr>
+            <tr><td class="col-day">Día 16</td><td></td><td></td><td></td><td class="col-check">☐</td><td class="col-notes"></td></tr>
+            <tr><td class="col-day">Día 17</td><td></td><td></td><td></td><td class="col-check">☐</td><td class="col-notes"></td></tr>
+            <tr><td class="col-day">Día 18</td><td></td><td></td><td></td><td class="col-check">☐</td><td class="col-notes"></td></tr>
+            <tr><td class="col-day">Día 19</td><td></td><td></td><td></td><td class="col-check">☐</td><td class="col-notes"></td></tr>
+            <tr><td class="col-day">Día 20</td><td></td><td></td><td></td><td class="col-check">☐</td><td class="col-notes"></td></tr>
+            <tr><td class="col-day">Día 21</td><td></td><td></td><td></td><td class="col-check">☐</td><td class="col-notes"></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="sheet-footer">
+        <strong>Pequedoctor · Dr. Stefano Pozzobon (@pequedoctor)</strong> · Material educativo para uso familiar · pequedoctor.wordpress.com
+      </div>
+    </div>
+  </main>
+
+  <section class="cta-box no-print">
+    <div class="cta-inner">
+      <div>
+        <h3>¿Quieres la guía completa con las 20 estrategias?</h3>
+        <p>Descarga la 2.ª edición en PDF o consigue el libro impreso en Amazon KDP.</p>
+      </div>
+      <div class="cta-links">
+        <a href="https://stf10000.github.io/academia-pequedoctor/acuerdo-pantallas/" class="cta-link secondary">📄 Acuerdo Pantallas Gratis</a>
+        <a href="https://stf10000.github.io/academia-pequedoctor/21-noches-sueno/" class="cta-link primary">📗 Libro 2.ª Ed. ($12)</a>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

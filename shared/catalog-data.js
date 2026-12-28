@@ -503,4 +503,30 @@ window.PEQUEDOCTOR_CATALOG = {
       }
     ]
   };
+
+  cat["21-noches-sueno"] = {
+    slug: "21-noches-sueno",
+    title: "21 Noches para Dormir Mejor (2.ª Edición)",
+    shortTitle: "21 Noches Sueño",
+    subtitle: "20 estrategias validadas para padres que buscan soluciones sin traumas · 2.ª Edición",
+    kicker: "Libro Digital · Sueño y Neurodesarrollo",
+    heroImage: "assets/images/portada-original-web.png",
+    basePrice: 12,
+    bumpPrice: 0,
+    singleFile: true,
+    tierLabel: "Edición Digital Completa (1 PDF)",
+    baseSummary: "Libro completo en PDF + 20 estrategias + Eje intestino-sueño + Tracker 21 días + Kit recortable",
+    bumpTitle: "",
+    files: [
+      {
+        id: "sue-01",
+        tier: "base",
+        badge: "2.ª Edición · Libro Completo",
+        title: "21 Noches para Dormir Mejor (2.ª Edición Web)",
+        desc: "Edición revisada y ampliada con portada original, 6 módulos, eje intestino–sueño, neurodiversidad, protocolo de 21 días y kit recortable.",
+        filename: "21-Noches-para-Dormir-Mejor-2da-Edicion-Pequedoctor.pdf",
+        thumb: "assets/images/portada-original-web.png"
+      }
+    ]
+  };
 })();
