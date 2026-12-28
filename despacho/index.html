@@ -138,6 +138,7 @@
     <div class="field">
       <label for="sel-product">1. Programa comprado</label>
       <select id="sel-product">
+        <option value="15-estrategias-pantallas">📘 Libro: 15 Estrategias para Alejar a tu Hijo de las Pantallas (2.ª Ed. · $12)</option>
         <option value="bundle-completo">⭐ Bundle Completo (Los 5 Packs · $35 / $50 USD)</option>
         <option value="lactancia-con-calma">Pack Lactancia con Calma</option>
         <option value="loncheras-reales">Pack Loncheras y Comidas Reales</option>
@@ -212,7 +213,7 @@
   <script src="../shared/vault-manifest.js"></script>
   <script>
     (function () {
-      const STORAGE_KEY = "pq_unlocked_master_keys_v5";
+      const STORAGE_KEY = "pq_unlocked_master_keys_v6";
       const catalog = window.PEQUEDOCTOR_CATALOG || {};
       const encMaster = window.PEQUEDOCTOR_ENCRYPTED_MASTER_VAULT;
 
@@ -358,6 +359,7 @@
             c.checked = pair ? pair[1].test(txt) : false;
           });
         }
+        else if (/15-estrategias-pantallas|15 Estrategias|Pantallas/i.test(txt)) selProduct.value = "15-estrategias-pantallas";
         else if (/pictogramas-tea-dinosaurios|Dinosaurios/i.test(txt)) selProduct.value = "pictogramas-tea-dinosaurios";
         else if (/pictogramas-tea-princesas|Princesas/i.test(txt)) selProduct.value = "pictogramas-tea-princesas";
         else if (/pictogramas-tea-magos|Magos/i.test(txt)) selProduct.value = "pictogramas-tea-magos";

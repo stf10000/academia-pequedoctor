@@ -477,4 +477,30 @@ window.PEQUEDOCTOR_CATALOG = {
     bumpTitle: "Los 5 Materiales Imprimibles y Extras juntos (+5 PDFs = 20 PDFs totales)",
     files: bundleFiles
   };
+
+  cat["15-estrategias-pantallas"] = {
+    slug: "15-estrategias-pantallas",
+    title: "15 Estrategias para Alejar a tu Hijo de las Pantallas (2.ª Edición)",
+    shortTitle: "15 Estrategias Pantallas",
+    subtitle: "Guía práctica basada en neurodesarrollo · 2.ª Edición ampliada con portada original",
+    kicker: "Libro Digital · Neurodesarrollo en Casa",
+    heroImage: "assets/images/portada-original-web.png",
+    basePrice: 12,
+    bumpPrice: 0,
+    singleFile: true,
+    tierLabel: "Edición Digital Completa (1 PDF)",
+    baseSummary: "Libro completo en PDF + Acuerdo Familiar recortable + Guiones por edad + Reto Detox 7 días",
+    bumpTitle: "",
+    files: [
+      {
+        id: "pan-01",
+        tier: "base",
+        badge: "2.ª Edición · Libro Completo",
+        title: "15 Estrategias para Alejar a tu Hijo de las Pantallas (2.ª Edición Web)",
+        desc: "Edición revisada y ampliada con portada original, tiempos OMS/AAP, guiones por edad, semáforo digital, 50 ideas sin pantalla y reto detox de 7 días.",
+        filename: "15-Estrategias-Pantallas-2da-Edicion-Pequedoctor.pdf",
+        thumb: "assets/images/portada-original-web.png"
+      }
+    ]
+  };
 })();

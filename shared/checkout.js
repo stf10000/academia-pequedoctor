@@ -138,16 +138,16 @@
           <div class="pq-modal-body">
             <div class="pq-order-summary">
               <div>
-                <div class="pq-order-pack-name" id="pq-summary-tier">Pack Base (3 Guías en PDF)</div>
+                <div class="pq-order-pack-name" id="pq-summary-tier">${product.tierLabel || "Pack Base (3 Guías en PDF)"}</div>
                 <div class="pq-order-pack-files" id="pq-summary-desc">${product.baseSummary}</div>
               </div>
               <div class="pq-order-price" id="pq-summary-price">$${product.basePrice} <small>USD</small></div>
             </div>
 
-            <label class="pq-modal-bump-toggle" for="pq-modal-bump">
+            ${product.bumpPrice > 0 ? `<label class="pq-modal-bump-toggle" for="pq-modal-bump">
               <input type="checkbox" id="pq-modal-bump" />
               <span><strong>+$${product.bumpPrice} USD:</strong> Incluir también <em>${product.bumpTitle}</em> (Pack Completo de 4 PDFs)</span>
-            </label>
+            </label>` : ""}
 
             <div class="pq-step-label">Paso 1 · Elige tu banco o método y realiza el pago</div>
             <div class="pq-tabs" id="pq-method-tabs">
