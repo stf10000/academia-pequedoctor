@@ -74,6 +74,38 @@
     .sheet-footer { text-align: center; margin-top: 12px; font-size: 0.74rem; color: var(--muted); }
     .sheet-footer strong { color: var(--teal-deep); }
 
+    .kit-sheet {
+      background: var(--white); border: 2px solid var(--teal); border-radius: 18px;
+      padding: 24px 26px; box-shadow: 0 18px 42px rgba(9, 50, 61, 0.08); margin-top: 24px;
+    }
+    .kit-section-title {
+      font-family: var(--font-serif); font-size: 1.25rem; color: var(--teal-deep);
+      margin: 14px 0 10px; text-align: center;
+    }
+    .kit-section-title.first { margin-top: 4px; }
+    .cut-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 10px;
+    }
+    .cut-card {
+      border: 2px dashed #C8BEB0; border-radius: 14px; padding: 14px 16px;
+      background: #FCFBF8; display: flex; flex-direction: column; justify-content: space-between;
+      min-height: 118px; break-inside: avoid;
+    }
+    .cut-tag {
+      font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.07em;
+      color: var(--terracotta); margin-bottom: 4px;
+    }
+    .cut-card h3 {
+      font-family: var(--font-serif); font-size: 1.05rem; color: var(--teal-deep); margin-bottom: 5px;
+    }
+    .cut-card p { font-size: 0.84rem; color: var(--ink); line-height: 1.4; margin-bottom: 8px; }
+    .cut-foot { font-size: 0.76rem; color: var(--muted); font-weight: 600; }
+    .cut-note { text-align: center; font-size: 0.78rem; color: var(--muted); margin: 4px 0 10px; }
+
+    @media (max-width: 560px) {
+      .cut-grid { grid-template-columns: 1fr; }
+    }
+
     .cta-box { max-width: 860px; margin: 0 auto 48px; padding: 0 18px; }
     .cta-inner { background: var(--white); border: 1px solid var(--line); border-radius: 18px; padding: 20px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; box-shadow: 0 8px 24px rgba(9, 50, 61, 0.05); }
     .cta-inner h3 { font-family: var(--font-serif); color: var(--teal-deep); font-size: 1.12rem; margin-bottom: 3px; }
@@ -93,6 +125,8 @@
       th, tr.phase-row td, tr:nth-child(even) td { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       td { height: 22px; padding: 3px 5px; }
       .meta-row { padding: 6px 12px; margin-bottom: 8px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .kit-sheet { border: 2px solid var(--teal); box-shadow: none; padding: 14px 16px; border-radius: 10px; margin-top: 0; page-break-before: always; break-before: page; }
+      .cut-card { background: #FCFBF8 !important; padding: 12px 14px; min-height: 102px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     }
   </style>
 </head>
@@ -169,6 +203,92 @@
 
       <div class="sheet-footer">
         <strong>Pequedoctor · Dr. Stefano Pozzobon (@pequedoctor)</strong> · Material educativo para uso familiar · pequedoctor.wordpress.com
+      </div>
+    </div>
+
+    <!-- HOJA 2: KIT PRÁCTICO RECORTABLE -->
+    <div class="kit-sheet">
+      <div class="tracker-head">
+        <img src="../shared/logo-pequedoctor.png" alt="Logo Pequedoctor" class="tracker-logo" />
+        <div class="kicker">Kit práctico recortable · Mesita de noche</div>
+        <h2 style="font-family:var(--font-serif); font-size:1.65rem; color:var(--teal-deep); line-height:1.15; margin-bottom:4px;">Rutina Visual y Tarjetas de Calma</h2>
+        <p>Recorta por la línea punteada y guárdalas en un sobre en la mesita de noche</p>
+      </div>
+
+      <h2 class="kit-section-title first">Rutina visual nocturna (marca cada paso)</h2>
+      <div class="cut-grid">
+        <div class="cut-card">
+          <div>
+            <div class="cut-tag">Paso 1 · 5 min antes</div>
+            <h3>⏰ Aviso calmado</h3>
+            <p>«En 5 minutos pasamos a preparar tu cuerpo para dormir.»</p>
+          </div>
+          <div class="cut-foot">☐ Completado</div>
+        </div>
+        <div class="cut-card">
+          <div>
+            <div class="cut-tag">Paso 2 · Cuerpo</div>
+            <h3>🛁 Baño y pijama</h3>
+            <p>Agua tibia, pijama cómodo, cepillado de dientes y luz cálida.</p>
+          </div>
+          <div class="cut-foot">☐ Completado</div>
+        </div>
+        <div class="cut-card">
+          <div>
+            <div class="cut-tag">Paso 3 · Conexión</div>
+            <h3>📖 Cuento y calma</h3>
+            <p>Lectura breve, respiración suave o caricias sin pantallas.</p>
+          </div>
+          <div class="cut-foot">☐ Completado</div>
+        </div>
+        <div class="cut-card">
+          <div>
+            <div class="cut-tag">Paso 4 · Cierre</div>
+            <h3>🌙 Buenas noches</h3>
+            <p>«Tu cuerpo ya está listo para descansar. Mañana volvemos.»</p>
+          </div>
+          <div class="cut-foot">☐ Completado</div>
+        </div>
+      </div>
+
+      <h2 class="kit-section-title">Tarjetas de acción rápida y respiración (noches difíciles)</h2>
+      <div class="cut-grid">
+        <div class="cut-card">
+          <div>
+            <div class="cut-tag">Acción rápida</div>
+            <h3>Despertar con miedo</h3>
+            <p>Voz baja, contacto seguro: «Fue un sueño feo, estás conmigo y estás a salvo.»</p>
+          </div>
+          <div class="cut-foot">Pequedoctor</div>
+        </div>
+        <div class="cut-card">
+          <div>
+            <div class="cut-tag">Acción rápida</div>
+            <h3>Agitación / sobrecarga</h3>
+            <p>Baja luces, cero preguntas largas, abrazo de presión profunda 20 segundos.</p>
+          </div>
+          <div class="cut-foot">Pequedoctor</div>
+        </div>
+        <div class="cut-card">
+          <div>
+            <div class="cut-tag">Respiración · 2–5 años</div>
+            <h3>Inflar el globo</h3>
+            <p>Inhala por la nariz inflando la barriga como un globo y exhala despacio.</p>
+          </div>
+          <div class="cut-foot">Repetir 4 veces</div>
+        </div>
+        <div class="cut-card">
+          <div>
+            <div class="cut-tag">Respiración · 6–12 años</div>
+            <h3>Apagar las velas</h3>
+            <p>Inhala en 4 tiempos, sostén 2 y sopla suave como apagando una vela sin tumbarla.</p>
+          </div>
+          <div class="cut-foot">Repetir 5 veces</div>
+        </div>
+      </div>
+
+      <div class="sheet-footer">
+        <strong>✂ Pequedoctor · Dr. Stefano Pozzobon (@pequedoctor)</strong> · pequedoctor.wordpress.com
       </div>
     </div>
   </main>
