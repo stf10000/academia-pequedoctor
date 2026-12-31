@@ -262,6 +262,18 @@
         </div>
       </div>
 
+      <div style="background:#F4F9FD; border:1px solid #CFE3F0; border-radius:12px; padding:12px 14px; margin-bottom:14px;">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">
+          <strong style="font-size:0.83rem; color:var(--teal-deep);">☁️ Respaldo automático en Google Sheets</strong>
+          <span id="gsheet-status" style="font-size:0.74rem; font-weight:700; color:var(--muted);">Sin conectar</span>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <input type="url" id="gsheet-url" placeholder="https://script.google.com/macros/s/.../exec" style="flex:1 1 260px; padding:8px 10px; border:1px solid var(--line); border-radius:8px; font-size:0.78rem; background:#fff;" />
+          <button type="button" class="btn btn-primary btn-sm" id="btn-save-gsheet">Guardar URL</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btn-test-gsheet">Probar</button>
+        </div>
+      </div>
+
       <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:10px; margin-bottom:14px;">
         <div style="background:var(--cream); border-radius:12px; padding:12px; text-align:center;">
           <div style="font-size:0.72rem; font-weight:700; text-transform:uppercase; color:var(--muted);">Ventas</div>
@@ -489,6 +501,66 @@
       });
 
       const SALES_KEY = "pq_sales_ledger_v1";
+      const GSHEET_KEY = "pq_gsheet_webhook_v1";
+      const gsheetUrlEl = document.getElementById("gsheet-url");
+      const gsheetStatusEl = document.getElementById("gsheet-status");
+
+      function updateGsheetStatus() {
+        const saved = (localStorage.getItem(GSHEET_KEY) || "").trim();
+        if (gsheetUrlEl && !gsheetUrlEl.value) gsheetUrlEl.value = saved;
+        if (gsheetStatusEl) {
+          gsheetStatusEl.textContent = saved ? "🟢 Conectado" : "Sin conectar";
+          gsheetStatusEl.style.color = saved ? "#065F46" : "var(--muted)";
+        }
+      }
+      async function sendToGsheet(rec) {
+        const url = (localStorage.getItem(GSHEET_KEY) || "").trim();
+        if (!url) return false;
+        try {
+          await fetch(url, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(rec)
+          });
+          return true;
+        } catch (err) {
+          return false;
+        }
+      }
+      updateGsheetStatus();
+
+      document.getElementById("btn-save-gsheet").addEventListener("click", () => {
+        const val = (gsheetUrlEl.value || "").trim();
+        if (val) localStorage.setItem(GSHEET_KEY, val);
+        else localStorage.removeItem(GSHEET_KEY);
+        updateGsheetStatus();
+      });
+      document.getElementById("btn-test-gsheet").addEventListener("click", async (e) => {
+        const url = (gsheetUrlEl.value || "").trim();
+        if (!url) { alert("Primero pega la URL de tu Google Apps Script y pulsa Guardar URL."); return; }
+        localStorage.setItem(GSHEET_KEY, url);
+        updateGsheetStatus();
+        const btn = e.currentTarget;
+        const orig = btn.textContent;
+        btn.textContent = "Enviando…";
+        const ok = await sendToGsheet({
+          id: "PRUEBA-000",
+          date: formatDateEs(new Date()),
+          isoDate: new Date().toISOString(),
+          name: "Prueba de conexión",
+          email: "prueba@pequedoctor.com",
+          phone: "",
+          product: "Test automático Google Sheets",
+          amount: 0,
+          method: "Prueba",
+          ref: "TEST",
+          holder: "",
+          receiptUrl: ""
+        });
+        btn.textContent = ok ? "✓ Enviado" : "Error";
+        setTimeout(() => { btn.textContent = orig; }, 2200);
+      });
       const receiptIdEl = document.getElementById("receipt-id");
       const receiptAmountEl = document.getElementById("receipt-amount");
       const receiptMethodEl = document.getElementById("receipt-method");
@@ -687,6 +759,7 @@
         else list.unshift(rec);
         setSales(list);
         renderSales();
+        sendToGsheet(rec);
       }
 
       function refreshGeneratedLink() {
