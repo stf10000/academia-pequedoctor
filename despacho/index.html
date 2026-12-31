@@ -195,17 +195,104 @@
       <input type="email" id="client-email" placeholder="cliente@correo.com" />
     </div>
 
+    <div style="background:#FAF7F2; border:1px solid var(--line); border-radius:14px; padding:14px 16px; margin-bottom:18px;">
+      <div style="font-size:0.84rem; font-weight:800; color:var(--teal-deep); margin-bottom:10px;">3. Datos del Comprobante / Recibo Digital</div>
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+        <div class="field" style="margin-bottom:8px;">
+          <label for="receipt-id">N.º de recibo</label>
+          <input type="text" id="receipt-id" placeholder="PQ-20261230-001" />
+        </div>
+        <div class="field" style="margin-bottom:8px;">
+          <label for="receipt-amount">Monto pagado (USD)</label>
+          <input type="number" step="0.01" id="receipt-amount" placeholder="12.00" />
+        </div>
+        <div class="field" style="margin-bottom:0;">
+          <label for="receipt-method">Método de pago</label>
+          <input type="text" id="receipt-method" placeholder="Ej. Banesco · Pago Móvil" />
+        </div>
+        <div class="field" style="margin-bottom:0;">
+          <label for="receipt-ref">N.º de referencia</label>
+          <input type="text" id="receipt-ref" placeholder="Ej. 00458921" />
+        </div>
+      </div>
+      <div class="field" style="margin-top:8px; margin-bottom:0;">
+        <label for="receipt-holder">Titular / cuenta que transfiere (opcional)</label>
+        <input type="text" id="receipt-holder" placeholder="Ej. Juan Pérez" />
+      </div>
+      <label style="display:flex; align-items:center; gap:8px; margin-top:10px; font-size:0.83rem; font-weight:600; color:var(--teal-deep); cursor:pointer;">
+        <input type="checkbox" id="include-receipt-in-msg" checked style="width:16px; height:16px; accent-color:var(--teal);" />
+        Incluir enlace del Comprobante de Compra en el mensaje de WhatsApp / correo
+      </label>
+    </div>
+
     <div class="result-box">
       <div style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: var(--teal); margin-bottom: 6px;">
         ✓ Enlace de Bóveda Listo (<span id="unlocked-count">3 PDFs</span>)
       </div>
-      <input type="text" id="generated-link" readonly style="width:100%; padding:9px 11px; border:1px solid var(--line); border-radius:8px; font-size:0.8rem; color:var(--muted); background:#fff;" />
+      <input type="text" id="generated-link" readonly style="width:100%; padding:9px 11px; border:1px solid var(--line); border-radius:8px; font-size:0.8rem; color:var(--muted); background:#fff; margin-bottom:8px;" />
+
+      <div style="font-size: 0.78rem; font-weight: 700; text-transform: uppercase; color: var(--terracotta); margin-bottom: 4px;">
+        🧾 Enlace del Comprobante / Recibo
+      </div>
+      <input type="text" id="generated-receipt-link" readonly style="width:100%; padding:9px 11px; border:1px solid var(--line); border-radius:8px; font-size:0.8rem; color:var(--muted); background:#fff;" />
 
       <div class="action-grid">
         <button type="button" class="btn btn-wa btn-sm" id="btn-send-wa">📲 Enviar por WhatsApp</button>
-        <button type="button" class="btn btn-primary btn-sm" id="btn-copy-msg">📋 Copiar Mensaje + Link</button>
-        <button type="button" class="btn btn-terracotta btn-sm" id="btn-send-email">✉️ Abrir Correo Listo</button>
+        <button type="button" class="btn btn-primary btn-sm" id="btn-copy-msg">📋 Copiar Mensaje + Links</button>
+        <button type="button" class="btn btn-terracotta btn-sm" id="btn-save-sale">💾 Guardar en Registro</button>
+        <a href="#" target="_blank" rel="noopener" class="btn btn-outline btn-sm" id="btn-preview-receipt">🧾 Ver Recibo</a>
+        <button type="button" class="btn btn-outline btn-sm" id="btn-send-email">✉️ Abrir Correo Listo</button>
         <a href="#" target="_blank" rel="noopener" class="btn btn-outline btn-sm" id="btn-preview-vault">👁️ Probar Bóveda</a>
+      </div>
+    </div>
+
+    <div style="margin-top:26px; padding-top:22px; border-top:2px solid var(--cream);">
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px;">
+        <div>
+          <h3 style="font-family:var(--font-serif); color:var(--teal-deep); font-size:1.3rem;">📒 Registro de Ventas y Recibos</h3>
+          <p style="font-size:0.8rem; color:var(--muted);">Guardado solo en este navegador (privado). Exporta a Excel/CSV para tu respaldo.</p>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button type="button" class="btn btn-primary btn-sm" id="btn-export-csv">📥 Exportar Excel (CSV)</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btn-export-json">💾 Respaldo JSON</button>
+          <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+            📂 Importar
+            <input type="file" id="input-import-json" accept="application/json" style="display:none;" />
+          </label>
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:10px; margin-bottom:14px;">
+        <div style="background:var(--cream); border-radius:12px; padding:12px; text-align:center;">
+          <div style="font-size:0.72rem; font-weight:700; text-transform:uppercase; color:var(--muted);">Ventas</div>
+          <div id="stat-count" style="font-family:var(--font-serif); font-size:1.5rem; font-weight:700; color:var(--teal-deep);">0</div>
+        </div>
+        <div style="background:var(--cream); border-radius:12px; padding:12px; text-align:center;">
+          <div style="font-size:0.72rem; font-weight:700; text-transform:uppercase; color:var(--muted);">Total USD</div>
+          <div id="stat-total" style="font-family:var(--font-serif); font-size:1.5rem; font-weight:700; color:var(--teal-deep);">$0</div>
+        </div>
+        <div style="background:var(--cream); border-radius:12px; padding:12px; text-align:center;">
+          <div style="font-size:0.72rem; font-weight:700; text-transform:uppercase; color:var(--muted);">Este mes</div>
+          <div id="stat-month" style="font-family:var(--font-serif); font-size:1.5rem; font-weight:700; color:var(--terracotta);">$0</div>
+        </div>
+      </div>
+
+      <div style="overflow-x:auto; border:1px solid var(--line); border-radius:12px;">
+        <table style="width:100%; border-collapse:collapse; font-size:0.78rem; min-width:560px;">
+          <thead>
+            <tr style="background:var(--teal-soft); color:var(--teal-deep); text-align:left;">
+              <th style="padding:8px 10px;">Recibo</th>
+              <th style="padding:8px 10px;">Fecha</th>
+              <th style="padding:8px 10px;">Cliente</th>
+              <th style="padding:8px 10px;">Producto</th>
+              <th style="padding:8px 10px;">USD</th>
+              <th style="padding:8px 10px;">Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="sales-tbody">
+            <tr><td colspan="6" style="padding:18px; text-align:center; color:var(--muted);">Aún no hay ventas registradas. Pulsa «Guardar en Registro» o envía por WhatsApp.</td></tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </div>
@@ -381,7 +468,107 @@
         const mailMatch = txt.match(/Correo:\*?\s*([^\s]+)/i);
         if (mailMatch) clientEmail.value = mailMatch[1].trim();
 
+        const methodMatch = txt.match(/(?:Método|Banco|Pago):\*?\s*([^\n]+)/i);
+        if (methodMatch && document.getElementById("receipt-method")) {
+          document.getElementById("receipt-method").value = methodMatch[1].trim();
+        } else if (/Binance/i.test(txt)) {
+          document.getElementById("receipt-method").value = "Binance Pay (USDT)";
+        } else if (/Banesco/i.test(txt)) {
+          document.getElementById("receipt-method").value = "Banesco · Pago Móvil";
+        } else if (/Venezuela|BDV/i.test(txt)) {
+          document.getElementById("receipt-method").value = "Banco de Venezuela · Pago Móvil";
+        }
+
+        const refMatch = txt.match(/(?:Referencia|Ref\.?):\*?\s*([A-Za-z0-9\-]+)/i);
+        if (refMatch) document.getElementById("receipt-ref").value = refMatch[1].trim();
+
+        const holderMatch = txt.match(/(?:Titular|Quien transfiere|Nombre titular):\*?\s*([^\n]+)/i);
+        if (holderMatch) document.getElementById("receipt-holder").value = holderMatch[1].trim();
+
         refreshGeneratedLink();
+      });
+
+      const SALES_KEY = "pq_sales_ledger_v1";
+      const receiptIdEl = document.getElementById("receipt-id");
+      const receiptAmountEl = document.getElementById("receipt-amount");
+      const receiptMethodEl = document.getElementById("receipt-method");
+      const receiptRefEl = document.getElementById("receipt-ref");
+      const receiptHolderEl = document.getElementById("receipt-holder");
+      const includeReceiptChk = document.getElementById("include-receipt-in-msg");
+      const generatedReceiptLinkEl = document.getElementById("generated-receipt-link");
+      const previewReceiptBtn = document.getElementById("btn-preview-receipt");
+
+      function getSales() {
+        try { return JSON.parse(localStorage.getItem(SALES_KEY) || "[]"); } catch (_) { return []; }
+      }
+      function setSales(list) {
+        localStorage.setItem(SALES_KEY, JSON.stringify(list));
+      }
+      function nextReceiptId() {
+        const now = new Date();
+        const ymd = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, "0")}${String(now.getDate()).padStart(2, "0")}`;
+        const countToday = getSales().filter((s) => (s.id || "").startsWith(`PQ-${ymd}-`)).length + 1;
+        return `PQ-${ymd}-${String(countToday).padStart(3, "0")}`;
+      }
+      function formatDateEs(dateObj) {
+        return dateObj.toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" });
+      }
+      function getCurrentAmount(product, isMultiPicto) {
+        if (isMultiPicto) {
+          const pCount = Array.from(document.querySelectorAll(".dsp-theme-chk")).filter((c) => c.checked).length;
+          const dynBase = pCount <= 1 ? 12 : (pCount === 2 ? 17 : (pCount === 3 ? 22 : 25));
+          return selectedTier === "FULL" ? dynBase + 5 : dynBase;
+        }
+        return selectedTier === "FULL" ? product.basePrice + product.bumpPrice : product.basePrice;
+      }
+
+      if (receiptIdEl && !receiptIdEl.value) receiptIdEl.value = nextReceiptId();
+
+      function renderSales() {
+        const sales = getSales();
+        const tbody = document.getElementById("sales-tbody");
+        const now = new Date();
+        const ym = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+        let total = 0, monthTotal = 0;
+        sales.forEach((s) => {
+          const a = Number(s.amount) || 0;
+          total += a;
+          if ((s.isoDate || "").startsWith(ym)) monthTotal += a;
+        });
+        document.getElementById("stat-count").textContent = String(sales.length);
+        document.getElementById("stat-total").textContent = `$${total.toFixed(0)}`;
+        document.getElementById("stat-month").textContent = `$${monthTotal.toFixed(0)}`;
+
+        if (!sales.length) {
+          tbody.innerHTML = '<tr><td colspan="6" style="padding:18px; text-align:center; color:var(--muted);">Aún no hay ventas registradas. Pulsa «Guardar en Registro» o envía por WhatsApp.</td></tr>';
+          return;
+        }
+        tbody.innerHTML = sales.map((s, idx) => `
+          <tr style="border-top:1px solid var(--cream);">
+            <td style="padding:8px 10px; font-weight:700; color:var(--teal-deep); white-space:nowrap;">${s.id}</td>
+            <td style="padding:8px 10px; white-space:nowrap;">${s.date}</td>
+            <td style="padding:8px 10px;"><strong>${s.name || "—"}</strong><br><span style="color:var(--muted); font-size:0.72rem;">${s.ref ? "Ref: " + s.ref : (s.method || "")}</span></td>
+            <td style="padding:8px 10px;">${s.product}</td>
+            <td style="padding:8px 10px; font-weight:700;">$${Number(s.amount || 0).toFixed(2)}</td>
+            <td style="padding:8px 10px; white-space:nowrap;">
+              <a href="${s.receiptUrl}" target="_blank" rel="noopener" style="color:var(--teal); font-weight:700; margin-right:8px; text-decoration:none;">Recibo</a>
+              <button type="button" data-del-idx="${idx}" style="border:none; background:none; color:#C53030; font-weight:700; cursor:pointer; font-size:0.76rem;">Borrar</button>
+            </td>
+          </tr>
+        `).join("");
+        tbody.querySelectorAll("[data-del-idx]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const list = getSales();
+            list.splice(Number(btn.getAttribute("data-del-idx")), 1);
+            setSales(list);
+            renderSales();
+          });
+        });
+      }
+
+      [receiptIdEl, receiptAmountEl, receiptMethodEl, receiptRefEl, receiptHolderEl, includeReceiptChk].forEach((el) => {
+        if (el) el.addEventListener("input", refreshGeneratedLink);
+        if (el && el.type === "checkbox") el.addEventListener("change", refreshGeneratedLink);
       });
 
       function buildDeliveryData() {
@@ -400,10 +587,7 @@
             .filter((c) => c.checked)
             .map((c) => c.value);
           const wantedIds = new Set(["pic-01"]);
-          picked.forEach((k) => {
-            const t = window.PEQUEDOCTOR_PICTO_THEMES[k];
-            if (t) t.ids.forEach((id) => wantedIds.add(id));
-          });
+          picked.forEach((t) => (window.PEQUEDOCTOR_PICTO_THEMES[t].ids || []).forEach((id) => wantedIds.add(id)));
           if (selectedTier === "FULL") wantedIds.add("pic-04");
           allowedFiles = product.files.filter((f) => wantedIds.has(f.id));
         }
@@ -440,22 +624,69 @@
         const vaultBaseUrl = new URL("../descarga/", window.location.href).href;
         const fullUrl = `${vaultBaseUrl}#${token}`;
 
-        const greeting = cleanName ? `¡Hola ${cleanName}!` : "¡Hola!";
-        const tierDesc =
-          selectedTier === "FULL"
-            ? `tu *${product.title} Completo (4 guías PDF)*`
-            : `tu *${product.title} (3 guías PDF)*`;
+        const autoAmount = getCurrentAmount(product, isMultiPicto);
+        const receiptAmount = receiptAmountEl.value ? Number(receiptAmountEl.value) : autoAmount;
+        const receiptId = (receiptIdEl.value || nextReceiptId()).trim();
+        const now = new Date();
+        const dateStr = formatDateEs(now);
+        const pdfLabel = allowedFiles.length === 1 ? "1 guía PDF" : `${allowedFiles.length} guías PDF`;
 
-        const message = [
-          `${greeting} Muchas gracias por tu compra y confianza 🩺✨`,
+        const receiptPayload = {
+          id: receiptId,
+          d: dateStr,
+          n: cleanName || "Cliente Pequedoctor",
+          e: clientEmail.value.trim(),
+          p: product.title,
+          t: `${pdfLabel} · Entrega en bóveda privada cifrada`,
+          a: receiptAmount,
+          m: (receiptMethodEl.value || "Pago verificado").trim(),
+          r: (receiptRefEl.value || "").trim(),
+          h: (receiptHolderEl.value || "").trim()
+        };
+        const rToken = bytesToB64Url(new TextEncoder().encode(JSON.stringify(receiptPayload)));
+        const receiptBaseUrl = new URL("../recibo/", window.location.href).href;
+        const receiptUrl = `${receiptBaseUrl}#${rToken}`;
+
+        const greeting = cleanName ? `¡Hola ${cleanName}!` : "¡Hola!";
+        const tierDesc = `tu *${product.title} (${pdfLabel})*`;
+
+        const msgLines = [
+          `${greeting} Muchas gracias por tu compra y confianza ✨`,
           "",
           `Pago confirmado. Aquí tienes el acceso privado a ${tierDesc}:`,
-          fullUrl,
-          "",
-          "Desde ese enlace puedes descargar cada guía PDF directamente en tu celular o bajar todo el paquete junto en un archivo .ZIP. ¡Te recomiendo guardar el enlace en tus favoritos!"
-        ].join("\n");
+          fullUrl
+        ];
+        if (!includeReceiptChk || includeReceiptChk.checked) {
+          msgLines.push("", `🧾 Tu comprobante de compra (${receiptId}):`, receiptUrl);
+        }
+        msgLines.push("", "Desde el primer enlace puedes descargar tu PDF directamente en tu celular o bajar todo el paquete junto en un archivo .ZIP. ¡Te recomiendo guardar ambos enlaces!");
 
-        return { product, allowedFiles, fullUrl, message, cleanName };
+        return {
+          product, allowedFiles, fullUrl, receiptUrl, message: msgLines.join("\n"), cleanName,
+          saleRecord: {
+            id: receiptId,
+            date: dateStr,
+            isoDate: now.toISOString(),
+            name: cleanName,
+            email: clientEmail.value.trim(),
+            phone: clientPhone.value.trim(),
+            product: product.title,
+            amount: receiptAmount,
+            method: receiptPayload.m,
+            ref: receiptPayload.r,
+            holder: receiptPayload.h,
+            receiptUrl
+          }
+        };
+      }
+
+      function saveSaleRecord(rec) {
+        const list = getSales();
+        const existingIdx = list.findIndex((x) => x.id === rec.id);
+        if (existingIdx >= 0) list[existingIdx] = rec;
+        else list.unshift(rec);
+        setSales(list);
+        renderSales();
       }
 
       function refreshGeneratedLink() {
@@ -463,8 +694,58 @@
         if (!data) return;
         generatedLinkEl.value = data.fullUrl;
         previewVaultBtn.href = data.fullUrl;
+        if (generatedReceiptLinkEl) generatedReceiptLinkEl.value = data.receiptUrl;
+        if (previewReceiptBtn) previewReceiptBtn.href = data.receiptUrl;
         unlockedCountEl.textContent = `${data.allowedFiles.length} PDFs desbloqueados`;
       }
+
+      document.getElementById("btn-save-sale").addEventListener("click", (e) => {
+        const data = buildDeliveryData();
+        if (!data) return;
+        saveSaleRecord(data.saleRecord);
+        const btn = e.currentTarget;
+        const orig = btn.textContent;
+        btn.textContent = "✓ Guardada en Registro";
+        receiptIdEl.value = nextReceiptId();
+        setTimeout(() => { btn.textContent = orig; }, 1800);
+      });
+
+      document.getElementById("btn-export-csv").addEventListener("click", () => {
+        const sales = getSales();
+        const headers = ["Recibo", "Fecha", "Cliente", "Correo", "Telefono", "Producto", "Monto_USD", "Metodo", "Referencia", "Titular"];
+        const esc = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+        const rows = [headers.join(",")].concat(sales.map((s) => [s.id, s.date, s.name, s.email, s.phone, s.product, s.amount, s.method, s.ref, s.holder].map(esc).join(",")));
+        const blob = new Blob(["\uFEFF" + rows.join("\n")], { type: "text/csv;charset=utf-8;" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = `registro-ventas-pequedoctor-${new Date().toISOString().slice(0, 10)}.csv`;
+        a.click();
+      });
+
+      document.getElementById("btn-export-json").addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify(getSales(), null, 2)], { type: "application/json" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = `respaldo-ventas-pequedoctor-${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+      });
+
+      document.getElementById("input-import-json").addEventListener("change", async (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        try {
+          const imported = JSON.parse(await file.text());
+          if (!Array.isArray(imported)) throw new Error("Formato inválido");
+          setSales(imported);
+          renderSales();
+          alert(`Respaldo importado: ${imported.length} ventas.`);
+        } catch (err) {
+          alert("No se pudo importar el archivo JSON.");
+        }
+        e.target.value = "";
+      });
+
+      renderSales();
 
       document.getElementById("btn-copy-msg").addEventListener("click", async (e) => {
         const data = buildDeliveryData();
@@ -479,6 +760,7 @@
       document.getElementById("btn-send-wa").addEventListener("click", () => {
         const data = buildDeliveryData();
         if (!data) return;
+        saveSaleRecord(data.saleRecord);
         const phone = clientPhone.value.replace(/[^\d]/g, "");
         const url = phone
           ? `https://wa.me/${phone}?text=${encodeURIComponent(data.message)}`

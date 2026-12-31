@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Comprobante de Compra — Pequedoctor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #FAF7F2;
+      --white: #FFFFFF;
+      --teal: #0F4C5C;
+      --teal-deep: #09323D;
+      --teal-soft: #EBF2F2;
+      --terracotta: #C87D55;
+      --terracotta-dark: #A9603A;
+      --green-bg: #ECFDF5;
+      --green-text: #065F46;
+      --green-border: #A7F3D0;
+      --ink: #1F2A2D;
+      --muted: #5A6B70;
+      --line: #DFD7CA;
+      --font-serif: 'Fraunces', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', 'Segoe UI', -apple-system, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .topbar {
+      background: var(--teal-deep);
+      color: #fff;
+      padding: 10px 18px;
+      font-size: 0.85rem;
+    }
+    .topbar-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .topbar a { color: #fff; text-decoration: none; font-weight: 600; opacity: 0.92; }
+    .topbar a:hover { opacity: 1; text-decoration: underline; }
+
+    .actions-bar {
+      max-width: 780px;
+      margin: 22px auto 14px;
+      padding: 0 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .actions-bar p { font-size: 0.88rem; color: var(--muted); }
+    .btn-print {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--terracotta);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 11px 22px;
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(200, 125, 85, 0.28);
+    }
+    .btn-print:hover { background: var(--terracotta-dark); }
+
+    .demo-banner {
+      max-width: 780px;
+      margin: 0 auto 14px;
+      padding: 0 18px;
+      display: none;
+    }
+    .demo-banner-inner {
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      color: #92400E;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.83rem;
+      font-weight: 600;
+    }
+
+    .sheet-wrap { max-width: 780px; margin: 0 auto 48px; padding: 0 18px; }
+    .receipt-card {
+      background: var(--white);
+      border: 1.5px solid var(--line);
+      border-top: 6px solid var(--teal);
+      border-radius: 20px;
+      padding: 34px 36px;
+      box-shadow: 0 18px 46px rgba(9, 50, 61, 0.08);
+    }
+    .receipt-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+      padding-bottom: 22px;
+      border-bottom: 1.5px solid var(--cream);
+      margin-bottom: 24px;
+    }
+    .brand-row { display: flex; align-items: center; gap: 14px; }
+    .brand-row img { width: 58px; height: 58px; object-fit: contain; border-radius: 12px; }
+    .brand-title { font-family: var(--font-serif); font-size: 1.45rem; font-weight: 700; color: var(--teal-deep); line-height: 1.1; }
+    .brand-sub { font-size: 0.82rem; color: var(--muted); margin-top: 3px; }
+
+    .receipt-meta { text-align: right; }
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--green-bg);
+      color: var(--green-text);
+      border: 1px solid var(--green-border);
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .receipt-id { font-size: 1.05rem; font-weight: 800; color: var(--teal-deep); font-variant-numeric: tabular-nums; }
+    .receipt-date { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .info-box {
+      background: var(--cream);
+      border-radius: 14px;
+      padding: 15px 18px;
+    }
+    .info-label {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--teal);
+      margin-bottom: 6px;
+    }
+    .info-box strong { display: block; font-size: 0.96rem; color: var(--teal-deep); margin-bottom: 2px; }
+    .info-box span { display: block; font-size: 0.84rem; color: var(--muted); word-break: break-word; }
+
+    table.items-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+    table.items-table th {
+      text-align: left;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--muted);
+      padding: 10px 12px;
+      border-bottom: 2px solid var(--line);
+    }
+    table.items-table th:last-child, table.items-table td:last-child { text-align: right; }
+    table.items-table td {
+      padding: 14px 12px;
+      border-bottom: 1px solid var(--cream);
+      font-size: 0.92rem;
+      vertical-align: top;
+    }
+    .item-title { font-weight: 700; color: var(--teal-deep); margin-bottom: 2px; }
+    .item-sub { font-size: 0.8rem; color: var(--muted); }
+    .item-price { font-weight: 800; color: var(--teal-deep); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+    .totals-row {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 26px;
+    }
+    .totals-box {
+      width: 100%;
+      max-width: 280px;
+      background: var(--teal-soft);
+      border-radius: 14px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .totals-label { font-size: 0.84rem; font-weight: 700; color: var(--teal-deep); text-transform: uppercase; letter-spacing: 0.05em; }
+    .totals-amount { font-family: var(--font-serif); font-size: 1.7rem; font-weight: 700; color: var(--teal-deep); font-variant-numeric: tabular-nums; }
+    .totals-amount small { font-family: var(--font-sans); font-size: 0.78rem; font-weight: 700; color: var(--muted); }
+
+    .receipt-foot {
+      border-top: 1.5px dashed var(--line);
+      padding-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: 0.79rem;
+      color: var(--muted);
+    }
+    .legal-note { max-width: 470px; line-height: 1.45; }
+    .sign-block { text-align: right; }
+    .sign-name { font-family: var(--font-serif); font-size: 1rem; font-weight: 700; color: var(--teal-deep); }
+
+    @media (max-width: 600px) {
+      .receipt-card { padding: 22px 18px; }
+      .receipt-meta { text-align: left; }
+      .info-grid { grid-template-columns: 1fr; }
+      .sign-block { text-align: left; }
+    }
+
+    @media print {
+      @page { size: portrait; margin: 12mm; }
+      body { background: #FFFFFF !important; }
+      .no-print { display: none !important; }
+      .sheet-wrap { max-width: 100%; margin: 0; padding: 0; }
+      .receipt-card {
+        border: 1.5px solid #D8CFC2;
+        border-top: 6px solid var(--teal);
+        box-shadow: none;
+        padding: 26px 28px;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .info-box, .totals-box, .status-badge {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar no-print">
+    <div class="topbar-inner">
+      <a href="https://pequedoctor.wordpress.com/">← Pequedoctor Web</a>
+      <a href="https://stf10000.github.io/academia-pequedoctor/">Academia Digital</a>
+    </div>
+  </div>
+
+  <div class="actions-bar no-print">
+    <p><strong>Comprobante digital de compra</strong> · Listo para guardar o imprimir en PDF.</p>
+    <button type="button" class="btn-print" onclick="window.print()">🖨️ Imprimir / Guardar PDF</button>
+  </div>
+
+  <div class="demo-banner no-print" id="demo-banner">
+    <div class="demo-banner-inner">
+      Vista de demostración: al enviarlo desde tu Panel de Despacho, este recibo se llena automáticamente con los datos reales de cada comprador.
+    </div>
+  </div>
+
+  <main class="sheet-wrap">
+    <article class="receipt-card">
+      <header class="receipt-head">
+        <div class="brand-row">
+          <img src="../shared/logo-pequedoctor.png" alt="Logo Pequedoctor" />
+          <div>
+            <div class="brand-title">Pequedoctor</div>
+            <div class="brand-sub">Dr. Stefano Pozzobon · Pediatra Puericultor · @pequedoctor</div>
+            <div class="brand-sub">pequedoctor.wordpress.com · academia-pequedoctor</div>
+          </div>
+        </div>
+        <div class="receipt-meta">
+          <div class="status-badge">✓ Pago Verificado</div>
+          <div class="receipt-id" id="r-id">PQ-20261230-001</div>
+          <div class="receipt-date" id="r-date">30 de diciembre de 2026</div>
+        </div>
+      </header>
+
+      <section class="info-grid">
+        <div class="info-box">
+          <div class="info-label">Emitido para</div>
+          <strong id="r-name">María Pérez</strong>
+          <span id="r-email">maria@correo.com</span>
+        </div>
+        <div class="info-box">
+          <div class="info-label">Detalles del pago</div>
+          <strong id="r-method">Banesco · Pago Móvil</strong>
+          <span id="r-ref">Referencia: 00458921</span>
+          <span id="r-holder" style="display:none;"></span>
+        </div>
+      </section>
+
+      <table class="items-table">
+        <thead>
+          <tr>
+            <th>Descripción del producto digital</th>
+            <th>Cant.</th>
+            <th>Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <div class="item-title" id="r-product">15 Estrategias para Alejar a tu Hijo de las Pantallas (2.ª Edición)</div>
+              <div class="item-sub" id="r-detail">Edición Digital Completa (1 PDF) · Entrega en bóveda privada cifrada</div>
+            </td>
+            <td style="text-align:center;">1</td>
+            <td class="item-price" id="r-line-price">$12,00 USD</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="totals-row">
+        <div class="totals-box">
+          <span class="totals-label">Total pagado</span>
+          <span class="totals-amount" id="r-total">$12,00 <small>USD</small></span>
+        </div>
+      </div>
+
+      <footer class="receipt-foot">
+        <p class="legal-note">
+          <strong>Nota importante:</strong> Este documento es un comprobante digital de compra y entrega de material educativo emitido por Pequedoctor. <strong>No sustituye una factura fiscal</strong>. Conserva este comprobante junto a tu enlace privado de descarga.
+        </p>
+        <div class="sign-block">
+          <div class="sign-name">Dr. Stefano Pozzobon</div>
+          <div>Pequedoctor · @pequedoctor</div>
+        </div>
+      </footer>
+    </article>
+  </main>
+
+  <script>
+    (function () {
+      function b64UrlToBytes(b64) {
+        const pad = "=".repeat((4 - (b64.length % 4)) % 4);
+        const bin = atob((b64 + pad).replace(/-/g, "+").replace(/_/g, "/"));
+        const out = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+        return out;
+      }
+
+      function fmtMoney(val) {
+        const num = Number(val);
+        if (!Number.isFinite(num)) return "$12,00";
+        return "$" + num.toFixed(2).replace(".", ",");
+      }
+
+      const rawHash = (window.location.hash || "").replace(/^#/, "").trim();
+      if (!rawHash) {
+        document.getElementById("demo-banner").style.display = "block";
+        return;
+      }
+
+      try {
+        const data = JSON.parse(new TextDecoder().decode(b64UrlToBytes(rawHash)));
+        if (data.id) document.getElementById("r-id").textContent = data.id;
+        if (data.d) document.getElementById("r-date").textContent = data.d;
+        document.getElementById("r-name").textContent = data.n || "Cliente Pequedoctor";
+        document.getElementById("r-email").textContent = data.e || "Entrega digital por WhatsApp";
+        document.getElementById("r-method").textContent = data.m || "Pago verificado";
+        document.getElementById("r-ref").textContent = data.r ? `Referencia: ${data.r}` : "Referencia confirmada por WhatsApp";
+        if (data.h) {
+          const hEl = document.getElementById("r-holder");
+          hEl.textContent = `Titular: ${data.h}`;
+          hEl.style.display = "block";
+        }
+        if (data.p) document.getElementById("r-product").textContent = data.p;
+        if (data.t) document.getElementById("r-detail").textContent = data.t;
+        const formatted = fmtMoney(data.a);
+        document.getElementById("r-line-price").textContent = `${formatted} USD`;
+        document.getElementById("r-total").innerHTML = `${formatted} <small>USD</small>`;
+        document.title = `Comprobante ${data.id || ""} — Pequedoctor`;
+      } catch (err) {
+        document.getElementById("demo-banner").style.display = "block";
+        document.querySelector(".demo-banner-inner").textContent =
+          "No se pudo leer el enlace del comprobante. Verifica que copiaste la dirección completa.";
+      }
+    })();
+  </script>
+</body>
+</html>
